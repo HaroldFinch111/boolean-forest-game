@@ -1,0 +1,431 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8" />
+    <link rel="icon" type="image/png" href="/images/favicon/RD_16.png" sizes="16x16" />
+    <link rel="icon" type="image/png" href="/images/favicon/RD_32.png" sizes="32x32" />
+    <link rel="icon" type="image/png" href="/images/favicon/RD_64.png" sizes="64x64" />
+    <link rel="icon" type="image/png" href="/images/favicon/RD_96.png" sizes="96x96" />
+    <link rel="icon" type="image/png" href="/images/favicon/RD_152.png" sizes="152x152" />
+    <link rel="icon" type="image/png" href="/images/favicon/RD_180.png" sizes="180x180" />
+    <link rel="icon" type="image/png" href="/images/favicon/RD_196.png" sizes="196x196" />
+    <link rel="icon" type="image/png" href="/images/favicon/RD_270.png" sizes="270x270" />
+    <link rel="apple-touch-icon" sizes="152x152" href="/images/favicon/RD_152.png">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Welcome to Real Digital</title>
+    <link rel="stylesheet" type="text/css" href="https://fonts.googleapis.com/css?family=Roboto:300,400,500,700|Roboto+Slab:400,700|Material+Icons" />    <link rel="stylesheet" href="https://use.fontawesome.com/releases/v5.0.8/css/solid.css" integrity="sha384-v2Tw72dyUXeU3y4aM2Y0tBJQkGfplr39mxZqlTBDUZAb9BGoC40+rdFCG0m10lXk" crossorigin="anonymous">
+            <link rel="stylesheet" href="/build/896.5069eeae.css"><link rel="stylesheet" href="/build/249.ea31862d.css"><link rel="stylesheet" href="/build/899.0edecea5.css">
+        <script>
+        (function(i,s,o,g,r,a,m){i['GoogleAnalyticsObject']=r;i[r]=i[r]||function(){
+            (i[r].q=i[r].q||[]).push(arguments)},i[r].l=1*new Date();a=s.createElement(o),
+            m=s.getElementsByTagName(o)[0];a.async=1;a.src=g;m.parentNode.insertBefore(a,m)
+        })(window,document,'script','//www.google-analytics.com/analytics.js','ga');
+        ga('create', 'UA-52236215-2', 'auto');
+        ga('send', 'pageview');
+    </script>
+</head>
+<body class="doc-page" >
+
+    
+    <nav class="navbar fixed-top navbar-dark bg-dark ">
+		<div class="navbar-header">
+		    <div class="navbar-brand-wrapper">
+                <a class="navbar-brand" href="/">
+                    <img class="logo-img" src="/images/RealDigital-logo-color_on_dark.svg" alt="RealDigital" />
+                </a>
+            </div>
+            <div class="navbar-toggler-wrapper">
+                <button class="navbar-toggler" type="button" data-toggle="collapse" data-target="#navbarNavDropdown"
+                        aria-controls="navbarNavDropdown" aria-expanded="false" aria-label="Toggle navigation">
+                    <span class="navbar-toggler-icon"></span>
+                    <span class="navbar-toggler-icon"></span>
+                    <span class="navbar-toggler-icon"></span>
+                </button>
+            </div>
+                            <button type="button" class="btn btn-link">
+                    <a href="/login" title="Sign In">
+                        <i class="far fa-user"></i>
+                    </a>
+                </button>
+            		</div>
+		<div class="collapse navbar-collapse" id="navbarNavDropdown">
+		    <div class="navbar-nav-wrapper container-fluid">
+                <ul class="navbar-nav">
+                                            <li class="nav-item dropdown">
+                                                          <a class="nav-link" href="/about">
+                                  About
+                              </a>
+                                                    </li>
+                                    </ul>
+            </div>
+		</div>
+    </nav>
+
+    <main>
+                
+        <div class="main">
+    <article class="container-fluid">
+        <div class="row">
+            <div class="col col-main-content" id="doc-main-content">
+                        
+        <div>
+        <div class="title-box mb-3">
+            <h1>                
+                Introduction to Vivado
+            </h1>
+            <h2>Creating a Vivado Project for the Boolean Board</h2>
+        </div>
+        
+                    <div class="row mt-3 mb-3">
+                <div class="col text-left">
+                    <a rel="license" href="http://creativecommons.org/licenses/by-sa/4.0/">
+                        <img alt="Creative Commons License" style="border-width:0" src="https://i.creativecommons.org/l/by-sa/4.0/88x31.png">
+                    </a>
+                </div>
+                <div class="col text-right">
+                    <i class="fa fa-eye"></i>
+                    34512
+                </div>
+            </div>
+            </div>
+
+    <p data-source-line="1">This document will guide you through the creation of a first Vivado project for Boolean board. It covers:</p>
+<ul data-source-line="2">
+<li>How to create a new project;</li>
+<li>How to edit a project and add required source files;</li>
+<li>How to Synthesize and Implement a project, and how to generate a bitstream;</li>
+<li>And finally, how to program your Real Digital board.</li>
+</ul>
+<p data-source-line="7">Looking ahead, you will probably want to create a new project every time you start a new design. You will need to repeat these same steps whenever you create a new project, so you may revisit this document several times.</p>
+<h2 id="step-1%3A-create-a-vivado-project" data-source-line="9">Step 1: Create a Vivado Project</h2>
+<h3 id="vivado-projects" data-source-line="11">Vivado Projects</h3>
+<p data-source-line="13">Vivado “projects” are directory structures that contain all the files needed by a particular design. Some of these files are user-created source files that describe and constrain the design, but many others are system files created by Vivado to manage the design, simulation, and implementation of projects. In a typical design, you will only be concerned with the user-created source files. But, in the future, if you need more information about your design, or if you need more precise control over certain implementation details, you can access the other files as well.</p>
+<p data-source-line="15">When setting up a project in Vivado, you must give the project a unique name, choose a location to store all the project files, specify the type of project you are creating, add any pre-existing source files or constraints files (you might add existing sources if you are modifying an earlier design, but if you are creating a new design from scratch, you won’t add any existing files – you haven’t written them yet), and finally, select which physical chip you are designing for. These steps are illustrated below.</p>
+<h4 id="start-vivado" data-source-line="19">Start Vivado</h4>
+<div class="row"><div class="col-md-5"><p>In Windows, you can start <strong>Vivado</strong> by clicking the shortcut on the desktop.
+In Linux, you can start <strong>Vivado</strong> using the command in the terminal as shown in
+<a class="btn btn-sm btn-primary" href="https://www.realdigital.org/doc/1fd3322461ac4bcc1fcd6bcc6c5907ec"><strong>TUTORIAL: VIVADO TOOLS INSTALLATION</strong></a>.</p>
+<p>After <strong>Vivado</strong> is started, the window should look similar to the picture in figure 1.</p>
+</div><div class="col-lg-7 col-md-6 col-sm-12"><figure><img src="/img/96269aa3a880c551f50cb1df828ed017.png" alt=""><figcaption>Figure 1. Vivado Start-Up Window</figcaption></figure>
+</div></div><h4 id="open-create-project-dialog" data-source-line="33">Open Create Project Dialog</h4>
+<div class="row"><div class="col-md-5"><p>Click on “Create Project” in the Quick Start panel. This will open the <mark>New Project</mark> dialog as shown in Figure 2.
+Click <mark>Next</mark> to continue.</p>
+</div><div class="col-lg-7 col-md-6 col-sm-12"><figure><img src="/img/404abd451f3004645e4b68211d8a248d.png" alt=""><figcaption>Figure 2. Create Project Dialog</figcaption></figure>
+</div></div><h4 id="set-project-name-and-location" data-source-line="45">Set Project Name and Location</h4>
+<div class="row"><div class="col-md-5"><p>Enter a name for the project. In the figure, the project name is “project_1”, which isn’t a particulary useful name. It’s usually a good idea to make the project name more descriptive, so you can more readily identify your designs in the future. For example, if you design a seven-segment controller, you might call the project “seven segment controller”. For projects related to coursework, you might include the course name and project number - for example, “ee214_project2”. You should avoid having spaces in the project name or location, because spaces can cause certain tools to fail.</p>
+</div><div class="col-lg-7 col-md-6 col-sm-12"><figure><img src="/img/d9e7536daf152feefb874121d59106e7.png" alt=""><figcaption>Figure 3. Enter Project Name</figcaption></figure>
+</div></div><h4 id="select-project-type" data-source-line="59">Select Project Type</h4>
+<div class="row"><div class="col-md-5"><p>The “project type” configures certain design tools and the IDE appearance based on the type of project you are intending to create. Most of the time, and for all Real Digital courses, you will choose “RTL Project” to configure the tools for the creation of a new design. (RTL stands for Register Transfer Language, which is a term sometimes used to mean a hardware design language like Verilog).</p>
+<p>Make sure RTL project is selected, and click <mark>Next</mark>.</p>
+</div><div class="col-lg-7 col-md-6 col-sm-12"><figure><img src="/img/41f296c330e61286da84917853e6b13b.png" alt=""><figcaption>Figure 4. Select Project Type</figcaption></figure>
+</div></div><h4 id="add-existing-sources" data-source-line="74">Add Existing Sources</h4>
+<div class="row"><div class="col-md-5"><p>In a typical new or early-stage design, you won’t add any existing sources because you haven’t created them yet. But as you complete more designs and build up a library of previously completed and known good designs, you may elect to add sources and them use them in a new design.</p>
+<p>For now, there are no existing sources to add, so just click <mark>Next</mark>.</p>
+</div><div class="col-lg-7 col-md-6 col-sm-12"><figure><img src="/img/b94a91a474550c6f4c5475f68d1fe58b.png" alt=""><figcaption>Figure 5. Add Sources</figcaption></figure>
+</div></div><h4 id="add-constraints" data-source-line="87">Add Constraints</h4>
+<div class="row"><div class="col-md-5"><p>Constraint files provide information about the physical implementation of the design. They are created by the user, and used by the synthesizer. Constraints are parameters that specify certain details about the design. As examples, some constraints identify which physical pins on the chip are to be connected to which named circuit nodes in your design; some constraints setup various physical attributes of the chip, like I/O pin drive strength (high or low current); and some constraints identify physical locations of certain circuit components.</p>
+<p>The Xilinx Design Constraints (.xdc filetpye) is the file format used for describing design constraints, and you need to create an .xdc file in order to synthesize your designs for a Real Digital board. Later in this tutorial, you will create a constraints file to identify which named circuit nodes must be connected to which physical pins. But for now, you have no existing constraints file to add, so you can simply click <mark>Next</mark>.</p>
+</div><div class="col-lg-7 col-md-6 col-sm-12"><figure><img src="/img/d8414e51cc4fb4c969162f581ceea63b.png" alt=""><figcaption>Figure 6. Add Constraint Files</figcaption></figure>
+</div></div><h4 id="select-parts" data-source-line="102">Select Parts</h4>
+<div class="row"><div class="col-md-5"><p>Xilinx produces many different parts, and the synthesizer needs to know exactly what part you are using so it can produce the correct programming file. To specify the correct part, you need to know the device family and package, and less critically, the speed and temperature grades (the speed and temperature grades only affect special-purpose simulation results, and they have no effect on the synthesizer’s ability to produce accurate circuits). You must choose the appropriate part for the device installed on your board.</p>
+<p>The Boolean uses a <strong>xc7s50csga324-1</strong> Spartan-7 device with the following attributes:</p>
+<table class="table table-striped">
+<thead>
+<tr>
+<th><strong>Part Number</strong></th>
+<th>xc7s50csga324-1</th>
+</tr>
+<tr>
+<th><strong>Family</strong></th>
+<th>Spartan-7</th>
+</tr>
+<tr>
+<th><strong>Package</strong></th>
+<th>ccsga324</th>
+</tr>
+<tr>
+<th><strong>Speed Grade</strong></th>
+<th>-1</th>
+</tr>
+<tr>
+<th><strong>Temperature Grade</strong></th>
+<th>C</th>
+</tr>
+</thead>
+</table>
+</div><div class="col-lg-7 col-md-6 col-sm-12"><figure><img src="/img/e4d43a85e43f85a08ec4a69f32bddfa3.svg" alt=""><figcaption>Figure 7. Select Zynq 7000 Part</figcaption></figure>
+</div></div><blockquote class="bq-primary" data-source-line="124">
+<h4 class="bq-title" id="how-to-find-your-zynq-7000-soc-parts">How to find your Zynq 7000 SoC Parts</h4>
+<p>You can find the details about your xilinx part from the markings on the IC, in the reference manual for your board, on the page where you purchased the board, or in the board’s schematic.</p>
+<div class="row"><div class="col-md-6"><h4 id="from-identeifcation-marking-on-ic">From Identeifcation Marking on IC</h4>
+<p>Usually, you can find the part number directly from the marking on the surface of the chip.
+In the picture below, you can see the part number for the Spartan-7 device found on the Boolean board.</p>
+<figure><img src="/img/463958103ad38849276fa69d62115816.svg" alt=""><figcaption>Figure 8. Boolean board IC Marking</figcaption></figure>
+</div><div class="col-lg-6 col-md-6 col-sm-12"><h4 id="from-board-schematic">From Board Schematic</h4>
+<p>You can also find the part number from your board’s schematic. The figure below shows the Boolean board’s FPGA as identified in it’s schematic.</p>
+<figure><img src="/img/e06d7dae9629959d6f714c164d80469d.svg" alt=""><figcaption>Figure 9. Boolean board part number in schematic</figcaption></figure>
+</div></div><p></p>
+</blockquote>
+<h3 id="check-project-configuration-summary" data-source-line="143">Check Project Configuration Summary</h3>
+<div class="row"><div class="col-md-5"><p>The last page of the Create Project Wizard shows a summary of the project configuration is shown.
+Verify all the information in the summary is correct, and in particular make sure the correct FPGA part is selected. If anything is incorrect, click back and fix it; otheriwse, click <mark>Finish</mark> to finish creating an empty project.</p>
+</div><div class="col-lg-7 col-md-6 col-sm-12"><figure><img src="/img/17ffe83c94bbcbf20481768c9b1e04b4.png" alt=""><figcaption>Figure 10. Create Project Summary</figcaption></figure>
+</div></div><h3 id="vivado-project-window" data-source-line="158">Vivado Project Window</h3>
+<div class="row"><div class="col-md-5"><p>After you have finished with the Create Project Wizard, the main IDE window will be displayed. This is the main “working” window where you enter and simulate your Verilog code, launch the synthesizer, and program your board. The left-most pane is the flow navigator that shows all the current files in the project, and the processes you can run on those files. To the right of the flow navigator is the project manager window where you enter source code, view simulation data, and interact with your design. The console window across the bottom shows a running status log. Over the next few projects, you will interact with all of the panels.</p>
+</div><div class="col-lg-7 col-md-6 col-sm-12"><figure><img src="/img/1b93965a40b439ed6af0187898b09f87.png" alt=""><figcaption>Figure 11. Vivado Project Window</figcaption></figure>
+</div></div><h2 id="step-2%3A-edit-the-project---create-source-files" data-source-line="171">Step 2: Edit The Project - Create source files</h2>
+<p data-source-line="173">All projects require at least two types of source files – an HDL file (Verilog or VHDL) to describe the circuit, and a constraints file to provide the synthesizer with the information it needs to map the circuit into the target chip. In the following exercise, we will:</p>
+<ul data-source-line="175">
+<li>create a Verilog source file to define an example circuit’s behavior (for this exercise, an example file is provided for you to copy);</li>
+<li>create a constraints file to define how the Verilog circuit is mapped into the Xiling logic device (also provided);</li>
+<li>synthesize the source and constraint file into a “.bit”  file that can be programmed onto your board;</li>
+<li>configure the Boolean board with the circuit.</li>
+</ul>
+<p data-source-line="180">After the Verilog source file is created, it can be directly simulated. Simulation (discussed in more detail in a later project) lets you work with a computer model of a circuit, so you can check its behavior before taking the time to implement it in a physical device. The simulator lets you drive all the circuit inputs with varying patterns over time, and lets you examine the outputs to verify whether they behave as expected under all conditions.</p>
+<p data-source-line="182">After the constraint file is created, the design can be synthesized. The synthesis process translates Verilog source code into logical operations, and it uses the constraints file to map the logical operations into a given chip. In particular, the constraints file defines which Verilog circuit nodes are attached to which pins on the Xilinx chip package, and therefore which physical devices on your board. The synthesis process creates a “.bit” file that can be directly programmed into the Xilinx chip.</p>
+<p data-source-line="184">In this exercise, the Verilog and constraint source files are provided, so you can copy them into the project instead of typing them (in later designs, you will create these files yourself).</p>
+<div class="row"><div class="col-md-5"><blockquote>
+<h3 class="bq-title" id="design-sources">Design Sources</h3>
+<p>There are many ways to define a logic circuit, and many types of source files including VHDL, Verilog, EDIF and NGC netlists, DCP checkpoint files, TCL scripts, System C files, and many others. We will use the Verilog language in this course, and introduce it gradually over the first several projects. For now, you can get some basic familiarity with basic Verilog concepts here:</p>
+<p><a class="btn btn-sm btn-success" 
+href="https://www.realdigital.org/doc/0bb58d31f393f8a7c6b5ac4a0d84876e"><strong>VERILOG HDL: A FIRST EXAMPLE</strong></a></p>
+<p></p>
+</blockquote>
+</div><div class="col-lg-7 col-md-6 col-sm-12"><figure><img src="/img/3b8da8bf4051585400d4f4db365c8c3b.png" alt=""><figcaption>Figure 1. Add Design Sources</figcaption></figure>
+</div></div><div class="row"><div class="col-md-5"><p>To create a Verilog source file for your project, right-click on “Design Sources” in the Sources panel, and select Add Sources (or equivalently, click on “Add Sources” in the Flow Navigator window under Project Manager). The Add Sources dialog box will appear as shown – select “Add or create design sources” and click <mark>Next</mark>.</p>
+</div><div class="col-lg-7 col-md-6 col-sm-12"><figure><img src="/img/e619e6bb06b45140026ba5f23465edec.png" alt=""><figcaption>Figure 2. Add or create design sources using Add Source Dialog</figcaption></figure>
+</div></div><div class="row"><div class="col-md-5"><p>In the Add or Create Design Sources dialog, click on <mark>Create File</mark>, enter <code>project1_demo</code> as filename, and click <mark>OK</mark>. The newly created file will appear in the list as shown. Click <mark>Finish</mark> to move to the next step.</p>
+</div><div class="col-lg-7 col-md-6 col-sm-12"><figure><img src="/img/e786d5bef3389ebc9f80a89e4476dc93.png" alt=""><figcaption>Figure 3. Create Design Source File</figcaption></figure>
+</div></div><div class="row"><div class="col-md-5"><p>A “define module” dialog box opens and presents an area where you can define input and output ports for your circuit. In later projects, if you enter port names here, Vivado will create a Verilog source file with those ports already defined. For this exercise, the complete source file is provided, so you can skip this step by clicking <mark>OK</mark> (and then <mark>YES</mark>) to continue.</p>
+<blockquote>
+<p>You will now see <code>project1_demo</code> listed underneath Design Sources folder in the Sources panel. Double click <code>project1_demo</code> to open the file, and replace the contents (copy and paste) with the code below.</p>
+</blockquote>
+</div><div class="col-lg-7 col-md-6 col-sm-12"><figure><img src="/img/5134bcb201da9df647fae28ada72f48a.png" alt=""><figcaption>Figure 4. project1_demo appears in design sources</figcaption></figure>
+</div></div><pre><code class="hljs language-verilog"><span class="hljs-meta">`<span class="hljs-meta-keyword">timescale</span> 1ns / 1ps</span>
+
+    <span class="hljs-keyword">module</span> project1_demo(
+        <span class="hljs-keyword">input</span> mclk,
+        <span class="hljs-keyword">input</span> [<span class="hljs-number">15</span>:<span class="hljs-number">0</span>] sw,
+        <span class="hljs-keyword">output</span> [<span class="hljs-number">15</span>:<span class="hljs-number">0</span>] led,
+        <span class="hljs-keyword">output</span> [<span class="hljs-number">7</span>:<span class="hljs-number">0</span>] D0_seg, D1_seg,
+        <span class="hljs-keyword">output</span> [<span class="hljs-number">3</span>:<span class="hljs-number">0</span>] D0_a, D1_a
+    );
+
+    <span class="hljs-keyword">reg</span> [<span class="hljs-number">28</span>:<span class="hljs-number">0</span>] cnt29 = <span class="hljs-number">29&#x27;d0</span>;
+    <span class="hljs-keyword">reg</span> [<span class="hljs-number">15</span>:<span class="hljs-number">0</span>] led_reg;
+    <span class="hljs-keyword">reg</span> [<span class="hljs-number">7</span>:<span class="hljs-number">0</span>] seg_reg;
+
+    <span class="hljs-keyword">always</span> @(<span class="hljs-keyword">posedge</span> mclk) cnt29 &lt;= cnt29 + <span class="hljs-number">1</span>;
+
+    <span class="hljs-keyword">always</span> @(<span class="hljs-keyword">posedge</span> cnt29[<span class="hljs-number">24</span>])
+    <span class="hljs-keyword">begin</span>
+        <span class="hljs-keyword">if</span> (cnt29[<span class="hljs-number">28</span>:<span class="hljs-number">25</span>] == <span class="hljs-number">4&#x27;b0</span>) <span class="hljs-keyword">begin</span>
+            led_reg &lt;= <span class="hljs-number">16&#x27;hFFFE</span>;
+            seg_reg &lt;= <span class="hljs-number">8&#x27;hFE</span>;
+        <span class="hljs-keyword">end</span>
+        <span class="hljs-keyword">else</span> <span class="hljs-keyword">begin</span>
+            seg_reg &lt;= {seg_reg[<span class="hljs-number">6</span>:<span class="hljs-number">0</span>], seg_reg[<span class="hljs-number">7</span>]};
+            led_reg &lt;= {led_reg[<span class="hljs-number">14</span>:<span class="hljs-number">0</span>], led_reg[<span class="hljs-number">15</span>]};
+        <span class="hljs-keyword">end</span>
+    <span class="hljs-keyword">end</span>
+
+    <span class="hljs-keyword">assign</span> led = sw | led_reg;
+    <span class="hljs-keyword">assign</span> D0_a = <span class="hljs-number">4&#x27;h0</span>;
+    <span class="hljs-keyword">assign</span> D1_a = <span class="hljs-number">4&#x27;h0</span>;
+    <span class="hljs-keyword">assign</span> D0_seg = seg_reg;
+    <span class="hljs-keyword">assign</span> D1_seg = seg_reg;
+
+    <span class="hljs-keyword">endmodule</span>
+</code></pre>
+<h3 id="design-constraints" data-source-line="278">Design Constraints</h3>
+<div class="row"><div class="col-md-5"><p>Verilog source files only describe circuit behavior. You must also provide a constraints file to map your design into the physical chip and board you are working with.</p>
+<p>To create a constraint file, expand the Constraints heading in the Sources panel, right-click on <code>constrs_1</code>, and select Add Sources (or equivalently, click on “Add Sources” in the Flow Navigator window under Project Manager).</p>
+</div><div class="col-lg-7 col-md-6 col-sm-12"><figure><img src="/img/af2c8197adbd05c6e4e9e53e8754c025.png" alt=""><figcaption>Figure 5. Add Source to Design Constraints</figcaption></figure>
+</div></div><div class="row"><div class="col-md-5"><p>An Add Sources dialog will appear as shown. Select Add or Create Constraints and click Next to cause the “Add or Create Constraints” dialog box to appear.</p>
+</div><div class="col-lg-7 col-md-6 col-sm-12"><figure><img src="/img/658b7f1150333995287229afb5f243fb.png" alt=""><figcaption>Figure 6. Add or create design constraints using Add Source Dialog</figcaption></figure>
+</div></div><div class="row"><div class="col-md-5"><p>Click on <mark>Create File</mark>, enter <code>project1</code> for the filename and click <mark>OK</mark>. The newly created file will appear in the list as shown. Click <mark>Finish</mark> to move to the next step.</p>
+</div><div class="col-lg-7 col-md-6 col-sm-12"><figure><img src="/img/608acfcab98c52e4a4f0df549d1d039b.png" alt=""><figcaption>Figure 7. Add or create design constraints using Add Source Dialog</figcaption></figure>
+</div></div><div class="row"><div class="col-md-5"><p>You will now see <code>project1.xdc</code> listed underneath <code>Constraints/constrs_1</code> folder in the Sources panel. Double click <code>project1.xdc</code> to open the file, and replace the contents with the code below.</p>
+</div><div class="col-lg-7 col-md-6 col-sm-12"><figure><img src="/img/abe13ba3e8f0b688b93339a06075ee0e.png" alt=""><figcaption>Figure 8. Double Click to Edit project1.xdc</figcaption></figure>
+</div></div><pre><code class="hljs language-tcl"><span class="hljs-comment"># mclk is from the 100 MHz oscillator on Boolean board</span>
+set_property -<span class="hljs-keyword">dict</span> {PACKAGE_PIN F14 IOSTANDARD LVCMOS33} [get_ports mclk]
+
+<span class="hljs-comment"># On-board Slide Switches</span>
+set_property -<span class="hljs-keyword">dict</span> {PACKAGE_PIN V2 IOSTANDARD LVCMOS33} [get_ports {sw[<span class="hljs-number">0</span>]}]
+set_property -<span class="hljs-keyword">dict</span> {PACKAGE_PIN U2 IOSTANDARD LVCMOS33} [get_ports {sw[<span class="hljs-number">1</span>]}]
+set_property -<span class="hljs-keyword">dict</span> {PACKAGE_PIN U1 IOSTANDARD LVCMOS33} [get_ports {sw[<span class="hljs-number">2</span>]}]
+set_property -<span class="hljs-keyword">dict</span> {PACKAGE_PIN T2 IOSTANDARD LVCMOS33} [get_ports {sw[<span class="hljs-number">3</span>]}]
+set_property -<span class="hljs-keyword">dict</span> {PACKAGE_PIN T1 IOSTANDARD LVCMOS33} [get_ports {sw[<span class="hljs-number">4</span>]}]
+set_property -<span class="hljs-keyword">dict</span> {PACKAGE_PIN R2 IOSTANDARD LVCMOS33} [get_ports {sw[<span class="hljs-number">5</span>]}]
+set_property -<span class="hljs-keyword">dict</span> {PACKAGE_PIN R1 IOSTANDARD LVCMOS33} [get_ports {sw[<span class="hljs-number">6</span>]}]
+set_property -<span class="hljs-keyword">dict</span> {PACKAGE_PIN P2 IOSTANDARD LVCMOS33} [get_ports {sw[<span class="hljs-number">7</span>]}]
+set_property -<span class="hljs-keyword">dict</span> {PACKAGE_PIN P1 IOSTANDARD LVCMOS33} [get_ports {sw[<span class="hljs-number">8</span>]}]
+set_property -<span class="hljs-keyword">dict</span> {PACKAGE_PIN N2 IOSTANDARD LVCMOS33} [get_ports {sw[<span class="hljs-number">9</span>]}]
+set_property -<span class="hljs-keyword">dict</span> {PACKAGE_PIN N1 IOSTANDARD LVCMOS33} [get_ports {sw[<span class="hljs-number">10</span>]}]
+set_property -<span class="hljs-keyword">dict</span> {PACKAGE_PIN M2 IOSTANDARD LVCMOS33} [get_ports {sw[<span class="hljs-number">11</span>]}]
+set_property -<span class="hljs-keyword">dict</span> {PACKAGE_PIN M1 IOSTANDARD LVCMOS33} [get_ports {sw[<span class="hljs-number">12</span>]}]
+set_property -<span class="hljs-keyword">dict</span> {PACKAGE_PIN L1 IOSTANDARD LVCMOS33} [get_ports {sw[<span class="hljs-number">13</span>]}]
+set_property -<span class="hljs-keyword">dict</span> {PACKAGE_PIN K2 IOSTANDARD LVCMOS33} [get_ports {sw[<span class="hljs-number">14</span>]}]
+set_property -<span class="hljs-keyword">dict</span> {PACKAGE_PIN K1 IOSTANDARD LVCMOS33} [get_ports {sw[<span class="hljs-number">15</span>]}]
+
+<span class="hljs-comment"># On-board LEDs</span>
+set_property -<span class="hljs-keyword">dict</span> {PACKAGE_PIN G1 IOSTANDARD LVCMOS33} [get_ports {led[<span class="hljs-number">0</span>]}]
+set_property -<span class="hljs-keyword">dict</span> {PACKAGE_PIN G2 IOSTANDARD LVCMOS33} [get_ports {led[<span class="hljs-number">1</span>]}]
+set_property -<span class="hljs-keyword">dict</span> {PACKAGE_PIN F1 IOSTANDARD LVCMOS33} [get_ports {led[<span class="hljs-number">2</span>]}]
+set_property -<span class="hljs-keyword">dict</span> {PACKAGE_PIN F2 IOSTANDARD LVCMOS33} [get_ports {led[<span class="hljs-number">3</span>]}]
+set_property -<span class="hljs-keyword">dict</span> {PACKAGE_PIN E1 IOSTANDARD LVCMOS33} [get_ports {led[<span class="hljs-number">4</span>]}]
+set_property -<span class="hljs-keyword">dict</span> {PACKAGE_PIN E2 IOSTANDARD LVCMOS33} [get_ports {led[<span class="hljs-number">5</span>]}]
+set_property -<span class="hljs-keyword">dict</span> {PACKAGE_PIN E3 IOSTANDARD LVCMOS33} [get_ports {led[<span class="hljs-number">6</span>]}]
+set_property -<span class="hljs-keyword">dict</span> {PACKAGE_PIN E5 IOSTANDARD LVCMOS33} [get_ports {led[<span class="hljs-number">7</span>]}]
+set_property -<span class="hljs-keyword">dict</span> {PACKAGE_PIN E6 IOSTANDARD LVCMOS33} [get_ports {led[<span class="hljs-number">8</span>]}]
+set_property -<span class="hljs-keyword">dict</span> {PACKAGE_PIN C3 IOSTANDARD LVCMOS33} [get_ports {led[<span class="hljs-number">9</span>]}]
+set_property -<span class="hljs-keyword">dict</span> {PACKAGE_PIN B2 IOSTANDARD LVCMOS33} [get_ports {led[<span class="hljs-number">10</span>]}]
+set_property -<span class="hljs-keyword">dict</span> {PACKAGE_PIN A2 IOSTANDARD LVCMOS33} [get_ports {led[<span class="hljs-number">11</span>]}]
+set_property -<span class="hljs-keyword">dict</span> {PACKAGE_PIN B3 IOSTANDARD LVCMOS33} [get_ports {led[<span class="hljs-number">12</span>]}]
+set_property -<span class="hljs-keyword">dict</span> {PACKAGE_PIN A3 IOSTANDARD LVCMOS33} [get_ports {led[<span class="hljs-number">13</span>]}]
+set_property -<span class="hljs-keyword">dict</span> {PACKAGE_PIN B4 IOSTANDARD LVCMOS33} [get_ports {led[<span class="hljs-number">14</span>]}]
+set_property -<span class="hljs-keyword">dict</span> {PACKAGE_PIN A4 IOSTANDARD LVCMOS33} [get_ports {led[<span class="hljs-number">15</span>]}]
+
+<span class="hljs-comment"># On-board Buttons</span>
+set_property -<span class="hljs-keyword">dict</span> {PACKAGE_PIN J2 IOSTANDARD LVCMOS33} [get_ports {btn[<span class="hljs-number">0</span>]}]
+set_property -<span class="hljs-keyword">dict</span> {PACKAGE_PIN J5 IOSTANDARD LVCMOS33} [get_ports {btn[<span class="hljs-number">1</span>]}]
+set_property -<span class="hljs-keyword">dict</span> {PACKAGE_PIN H2 IOSTANDARD LVCMOS33} [get_ports {btn[<span class="hljs-number">2</span>]}]
+set_property -<span class="hljs-keyword">dict</span> {PACKAGE_PIN J1 IOSTANDARD LVCMOS33} [get_ports {btn[<span class="hljs-number">3</span>]}]
+
+<span class="hljs-comment"># On-board color LEDs</span>
+set_property -<span class="hljs-keyword">dict</span> {PACKAGE_PIN V6 IOSTANDARD LVCMOS33} [get_ports {RGB0[<span class="hljs-number">0</span>]}]<span class="hljs-comment">;   # RBG0_R</span>
+set_property -<span class="hljs-keyword">dict</span> {PACKAGE_PIN V4 IOSTANDARD LVCMOS33} [get_ports {RGB0[<span class="hljs-number">1</span>]}]<span class="hljs-comment">;   # RBG0_G</span>
+set_property -<span class="hljs-keyword">dict</span> {PACKAGE_PIN U6 IOSTANDARD LVCMOS33} [get_ports {RGB0[<span class="hljs-number">2</span>]}]<span class="hljs-comment">;   # RBG0_B</span>
+set_property -<span class="hljs-keyword">dict</span> {PACKAGE_PIN U3 IOSTANDARD LVCMOS33} [get_ports {RGB1[<span class="hljs-number">0</span>]}]<span class="hljs-comment">;   # RBG1_R</span>
+set_property -<span class="hljs-keyword">dict</span> {PACKAGE_PIN V3 IOSTANDARD LVCMOS33} [get_ports {RGB1[<span class="hljs-number">1</span>]}]<span class="hljs-comment">;   # RBG1_G</span>
+set_property -<span class="hljs-keyword">dict</span> {PACKAGE_PIN V5 IOSTANDARD LVCMOS33} [get_ports {RGB1[<span class="hljs-number">2</span>]}]<span class="hljs-comment">;   # RBG1_B</span>
+
+<span class="hljs-comment"># On-board 7-Segment display 0</span>
+set_property -<span class="hljs-keyword">dict</span> {PACKAGE_PIN D5 IOSTANDARD LVCMOS33} [get_ports {D0_a[<span class="hljs-number">0</span>]}]
+set_property -<span class="hljs-keyword">dict</span> {PACKAGE_PIN C4 IOSTANDARD LVCMOS33} [get_ports {D0_a[<span class="hljs-number">1</span>]}]
+set_property -<span class="hljs-keyword">dict</span> {PACKAGE_PIN C7 IOSTANDARD LVCMOS33} [get_ports {D0_a[<span class="hljs-number">2</span>]}]
+set_property -<span class="hljs-keyword">dict</span> {PACKAGE_PIN A8 IOSTANDARD LVCMOS33} [get_ports {D0_a[<span class="hljs-number">3</span>]}]
+set_property -<span class="hljs-keyword">dict</span> {PACKAGE_PIN D7 IOSTANDARD LVCMOS33} [get_ports {D0_seg[<span class="hljs-number">0</span>]}]
+set_property -<span class="hljs-keyword">dict</span> {PACKAGE_PIN C5 IOSTANDARD LVCMOS33} [get_ports {D0_seg[<span class="hljs-number">1</span>]}]
+set_property -<span class="hljs-keyword">dict</span> {PACKAGE_PIN A5 IOSTANDARD LVCMOS33} [get_ports {D0_seg[<span class="hljs-number">2</span>]}]
+set_property -<span class="hljs-keyword">dict</span> {PACKAGE_PIN B7 IOSTANDARD LVCMOS33} [get_ports {D0_seg[<span class="hljs-number">3</span>]}]
+set_property -<span class="hljs-keyword">dict</span> {PACKAGE_PIN A7 IOSTANDARD LVCMOS33} [get_ports {D0_seg[<span class="hljs-number">4</span>]}]
+set_property -<span class="hljs-keyword">dict</span> {PACKAGE_PIN D6 IOSTANDARD LVCMOS33} [get_ports {D0_seg[<span class="hljs-number">5</span>]}]
+set_property -<span class="hljs-keyword">dict</span> {PACKAGE_PIN B5 IOSTANDARD LVCMOS33} [get_ports {D0_seg[<span class="hljs-number">6</span>]}]
+set_property -<span class="hljs-keyword">dict</span> {PACKAGE_PIN A6 IOSTANDARD LVCMOS33} [get_ports {D0_seg[<span class="hljs-number">7</span>]}]
+
+<span class="hljs-comment"># On-board 7-Segment display 1</span>
+set_property -<span class="hljs-keyword">dict</span> {PACKAGE_PIN H3 IOSTANDARD LVCMOS33} [get_ports {D1_a[<span class="hljs-number">0</span>]}]
+set_property -<span class="hljs-keyword">dict</span> {PACKAGE_PIN J4 IOSTANDARD LVCMOS33} [get_ports {D1_a[<span class="hljs-number">1</span>]}]
+set_property -<span class="hljs-keyword">dict</span> {PACKAGE_PIN F3 IOSTANDARD LVCMOS33} [get_ports {D1_a[<span class="hljs-number">2</span>]}]
+set_property -<span class="hljs-keyword">dict</span> {PACKAGE_PIN E4 IOSTANDARD LVCMOS33} [get_ports {D1_a[<span class="hljs-number">3</span>]}]
+set_property -<span class="hljs-keyword">dict</span> {PACKAGE_PIN F4 IOSTANDARD LVCMOS33} [get_ports {D1_seg[<span class="hljs-number">0</span>]}]
+set_property -<span class="hljs-keyword">dict</span> {PACKAGE_PIN J3 IOSTANDARD LVCMOS33} [get_ports {D1_seg[<span class="hljs-number">1</span>]}]
+set_property -<span class="hljs-keyword">dict</span> {PACKAGE_PIN D2 IOSTANDARD LVCMOS33} [get_ports {D1_seg[<span class="hljs-number">2</span>]}]
+set_property -<span class="hljs-keyword">dict</span> {PACKAGE_PIN C2 IOSTANDARD LVCMOS33} [get_ports {D1_seg[<span class="hljs-number">3</span>]}]
+set_property -<span class="hljs-keyword">dict</span> {PACKAGE_PIN B1 IOSTANDARD LVCMOS33} [get_ports {D1_seg[<span class="hljs-number">4</span>]}]
+set_property -<span class="hljs-keyword">dict</span> {PACKAGE_PIN H4 IOSTANDARD LVCMOS33} [get_ports {D1_seg[<span class="hljs-number">5</span>]}]
+set_property -<span class="hljs-keyword">dict</span> {PACKAGE_PIN D1 IOSTANDARD LVCMOS33} [get_ports {D1_seg[<span class="hljs-number">6</span>]}]
+set_property -<span class="hljs-keyword">dict</span> {PACKAGE_PIN C1 IOSTANDARD LVCMOS33} [get_ports {D1_seg[<span class="hljs-number">7</span>]}]
+</code></pre>
+<br>
+<h2 id="step-3%3A-synthesize%2C-implement%2C-and-generate-bitstream" data-source-line="414">Step 3: Synthesize, Implement, and Generate Bitstream</h2>
+<div class="row"><div class="col-md-5"><h3 id="synthesis">Synthesis</h3>
+<p>After your Verilog and constraint files are complete, you can <mark>Synthesize</mark> the design project. In the synthesis process, Verilog code is translated into a “netlist” that defines all the required circuit components needed by the design (these components are the programmable parts of the targeted logic device - more on that later). You can start the Synthesize process by clicking on <mark>Run Synthesis</mark> button in the <mark>Flow Navigator</mark> panel as shown.</p>
+<p>When synthesis is running, you can select the <mark>log</mark> panel located at the bottom of <mark>Project Manager</mark> to see a log of the currently running processes. Any  errors that occur during the synthesis process will be described in the log.</p>
+<p>Note: At the end of the synthesis process, a dialog box opens to ask what you want to do next. This is just a convenience - it shows the same choices that are available in the Flow Navigator window. You can simply close the box, or select “Implement Design” which is the next step (see below).</p>
+</div><div class="col-lg-7 col-md-6 col-sm-12"><figure><img src="/img/29675bf9ef5ec191607ed268e3eea108.png" alt=""><figcaption>Figure 1. Start Synthesis process and monitor the systhesis log</figcaption></figure>
+</div></div><h3 id="implementation" data-source-line="432">Implementation</h3>
+<div class="row"><div class="col-md-5"><p>After the design is synthesized, you must run the <em>Implementation</em> process. The implementation process maps the synthesized design onto the Xilinx chip targeted by the design. Click the <mark>Run Implementation</mark> button in the <mark>Flow Navigator</mark> panel as shown.</p>
+<p>When the implementation process is running, the <mark>log</mark> panel at the bottom of <mark>Project Manager</mark> will show details about any errors that occurr.</p>
+<p>Note: At the end of the implementation process, a dialog box opens to ask what you want to do next. This is just a convenience - it shows the same choices that are available in the Flow Navigator window. You can simply close the box, or select “Generate Bitstream” which is the next step (see below).</p>
+</div><div class="col-lg-7 col-md-6 col-sm-12"><figure><img src="/img/f58667baf75497a1207c0ae46b293db5.png" alt=""><figcaption>Figure 2. Start Implementation process and monitor the implementation log</figcaption></figure>
+</div></div><h3 id="generate-bitstream" data-source-line="448">Generate Bitstream</h3>
+<div class="row"><div class="col-md-5"><p>After the design is successfully implemented, you can create a .bit file by clicking on the <mark>Generate Bitstream</mark> process located in the <mark>Flow Navigator</mark> panel as shown. The process translates the implemented design into a bitstream which can be directly programmed into your board’s device.</p>
+<p>Note: At the end of the Bitstream generation process, a dialog box opens to ask what you want to do next. This is just a convenience - it shows the same choices that are available in the Flow Navigator window. You can simply close the box, or select “Open Hardware Manager” which is the next step (see below).</p>
+</div><div class="col-lg-7 col-md-6 col-sm-12"><figure><img src="/img/61f871f82829ad85905aa0632eadf7fe.png" alt=""><figcaption>Figure 3. Generate Bitstream</figcaption></figure>
+</div></div><h2 id="step-4%3A-download-bitstream" data-source-line="462">Step 4: Download Bitstream</h2>
+<h3 id="open-hardware-manager" data-source-line="464">Open Hardware Manager</h3>
+<div class="row"><div class="col-md-5"><p>After the bitstream is successfully generated, you can program your board using the <mark>Hardware Manager</mark>. Click <mark>Open Hardware Manager</mark> located at the bottom of <mark>Flow Navigator</mark> panel, as highlighted in red in the Figure.</p>
+</div><div class="col-lg-7 col-md-6 col-sm-12"><figure><img src="/img/6c855d5093cdd53fea208b7f13423f5e.png" alt=""><figcaption>Figure 9. Open Hardware Manager</figcaption></figure>
+</div></div><h3 id="connecting-your-board-via-usb" data-source-line="481">Connecting Your Board via USB</h3>
+<p data-source-line="483">Connect your Boolean board to your Computer with a micro-USB cable. Make sure you connect the micro-USB cable to the port labeled “<strong>PROG UART</strong>”. Turn on your board by moving the switch in the top-left corner to the on position. You’ll see a Green LED by the switch when it powers on. If your board doesn’t power on, check that the blue jumper by the port labeled “<strong>EXTP</strong>” is set to “<strong>USB</strong>”.</p>
+<h3 id="connecting-your-board-to-vivado" data-source-line="492">Connecting your Board to Vivado</h3>
+<div class="row"><div class="col-md-5"><p>Click on the <mark>Open target</mark> link underneath <mark>Hardware Manager</mark>. Select <mark>Auto Connect</mark> to automatically identify your board.</p>
+<p>If you’re having trouble connecting in Linux you may need to install cable drivers. Follow the tutorial: <a class="btn btn-sm btn-primary" href="https://www.realdigital.org/doc/a017eaec719e11a5b6df12789b73df23"><strong>TUTORIAL: Installing Linux Cable Drivers</strong></a></p>
+</div><div class="col-lg-7 col-md-6 col-sm-12"><figure><img src="/img/7f46bdc718e7788612bb4756603ec16e.png" alt=""><figcaption>Figure 10. Auto Connect Target</figcaption></figure>
+</div></div><h3 id="verify-that-your-board-is-identified" data-source-line="506">Verify that Your Board is Identified</h3>
+<div class="row"><div class="col-md-5"><p>If Vivado successfully detects your board, the <mark>Hardware</mark> panel (located at the top left corner of <mark>Hardware Manager</mark>) will show the board’s logic device part number (For the Boolean board this will be xc7s50).</p>
+</div><div class="col-lg-7 col-md-6 col-sm-12"><figure><img src="/img/6dd6ad18f2ca53655be85b8fed58c7a4.svg" alt=""><figcaption>Figure 11. Vivado successfully connects to the Spartan 7 device</figcaption></figure>
+</div></div><h3 id="download-bitstream" data-source-line="519">Download Bitstream</h3>
+<div class="row"><div class="col-md-5"><p>Select the device you want to program, right click and select <mark>Program Device</mark>.
+A <mark>Program Device</mark> pop-up dialog window will appear, with the generated bit file selected in the text box.
+Click on <mark>Program</mark> to download the bitstream to your board.</p>
+</div><div class="col-lg-7 col-md-6 col-sm-12"><figure><img src="/img/5bdea3bc9b84d14c8e69618af668cf9e.svg" alt=""><figcaption>Figure 12. Program Device</figcaption></figure>
+</div></div>
+            </div>
+                            <div class="col col-toc">
+                    <nav class="sticky-top sticky" id="doc-toc">
+                    </nav>
+                </div>
+                    </div>
+    </article>
+</div>
+<div class="modal fade" id="docImagePreviewModal" tabindex="-1" role="dialog" aria-labelledby="imagePreview" aria-hidden="true">
+    <div class="modal-dialog modal-lg" role="document" style="max-width: 80vw;">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title"></h5>
+                <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                    <i class="fa fa-times close"></i>
+                </button>
+            </div>
+            <div class="modal-body text-center">
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-primary" data-dismiss="modal">Close</button>
+            </div>
+        </div>
+    </div>
+</div>
+    </main>
+
+<footer class="page-footer">
+    <div class="container-fluid">
+        <ul class="navbar-nav navbar-secondary">
+                </ul>
+        
+        <div class="company-info-blocks">
+        	<div class="block">
+        		<a class="brand" href="/">
+					<img class="logo-img" src="/images/RealDigital-logo-mono-white.svg" alt="RealDigital" />
+				</a>
+        	</div>
+        	
+        	<div class="block">
+        		<h1>Contact Us</h1>
+				<p><a href="mailto:contact@realdigital.org">contact@realdigital.org</a></p>
+				<p>(509) 336 9656</p>
+				<p>Mon - Fri: 9am - 5pm</p>
+			</div>
+			
+			<div class="block">
+				<h1>Our Location</h1>
+				<p>655 SW James Pl</p>
+				<p>Pullman WA 99163</p>
+				<p>USA</p>
+			</div>
+			
+			<div class="block copyright">
+				<h1>Copyright 2026 Real Digital.</h1>
+				<h1>All rights reserved.</h1>
+        	</div>
+        </div>
+    </div>
+</footer>
+
+<!-- additional js -->
+    <script src="/build/runtime.f7282a08.js"></script><script src="/build/177.3680f18f.js"></script><script src="/build/896.9c4445e6.js"></script><script src="/build/249.b3f48f86.js"></script><script src="/build/662.c78b4b33.js"></script><script src="/build/426.c4d4b0a2.js"></script><script src="/build/app.86000509.js"></script>
+</body>
+</html>

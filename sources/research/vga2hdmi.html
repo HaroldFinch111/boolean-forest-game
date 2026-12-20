@@ -1,0 +1,280 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8" />
+    <link rel="icon" type="image/png" href="/images/favicon/RD_16.png" sizes="16x16" />
+    <link rel="icon" type="image/png" href="/images/favicon/RD_32.png" sizes="32x32" />
+    <link rel="icon" type="image/png" href="/images/favicon/RD_64.png" sizes="64x64" />
+    <link rel="icon" type="image/png" href="/images/favicon/RD_96.png" sizes="96x96" />
+    <link rel="icon" type="image/png" href="/images/favicon/RD_152.png" sizes="152x152" />
+    <link rel="icon" type="image/png" href="/images/favicon/RD_180.png" sizes="180x180" />
+    <link rel="icon" type="image/png" href="/images/favicon/RD_196.png" sizes="196x196" />
+    <link rel="icon" type="image/png" href="/images/favicon/RD_270.png" sizes="270x270" />
+    <link rel="apple-touch-icon" sizes="152x152" href="/images/favicon/RD_152.png">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Welcome to Real Digital</title>
+    <link rel="stylesheet" type="text/css" href="https://fonts.googleapis.com/css?family=Roboto:300,400,500,700|Roboto+Slab:400,700|Material+Icons" />    <link rel="stylesheet" href="https://use.fontawesome.com/releases/v5.0.8/css/solid.css" integrity="sha384-v2Tw72dyUXeU3y4aM2Y0tBJQkGfplr39mxZqlTBDUZAb9BGoC40+rdFCG0m10lXk" crossorigin="anonymous">
+            <link rel="stylesheet" href="/build/896.5069eeae.css"><link rel="stylesheet" href="/build/249.ea31862d.css"><link rel="stylesheet" href="/build/899.0edecea5.css">
+        <script>
+        (function(i,s,o,g,r,a,m){i['GoogleAnalyticsObject']=r;i[r]=i[r]||function(){
+            (i[r].q=i[r].q||[]).push(arguments)},i[r].l=1*new Date();a=s.createElement(o),
+            m=s.getElementsByTagName(o)[0];a.async=1;a.src=g;m.parentNode.insertBefore(a,m)
+        })(window,document,'script','//www.google-analytics.com/analytics.js','ga');
+        ga('create', 'UA-52236215-2', 'auto');
+        ga('send', 'pageview');
+    </script>
+</head>
+<body class="doc-page" >
+
+    
+    <nav class="navbar fixed-top navbar-dark bg-dark ">
+		<div class="navbar-header">
+		    <div class="navbar-brand-wrapper">
+                <a class="navbar-brand" href="/">
+                    <img class="logo-img" src="/images/RealDigital-logo-color_on_dark.svg" alt="RealDigital" />
+                </a>
+            </div>
+            <div class="navbar-toggler-wrapper">
+                <button class="navbar-toggler" type="button" data-toggle="collapse" data-target="#navbarNavDropdown"
+                        aria-controls="navbarNavDropdown" aria-expanded="false" aria-label="Toggle navigation">
+                    <span class="navbar-toggler-icon"></span>
+                    <span class="navbar-toggler-icon"></span>
+                    <span class="navbar-toggler-icon"></span>
+                </button>
+            </div>
+                            <button type="button" class="btn btn-link">
+                    <a href="/login" title="Sign In">
+                        <i class="far fa-user"></i>
+                    </a>
+                </button>
+            		</div>
+		<div class="collapse navbar-collapse" id="navbarNavDropdown">
+		    <div class="navbar-nav-wrapper container-fluid">
+                <ul class="navbar-nav">
+                                            <li class="nav-item dropdown">
+                                                          <a class="nav-link" href="/about">
+                                  About
+                              </a>
+                                                    </li>
+                                    </ul>
+            </div>
+		</div>
+    </nav>
+
+    <main>
+                
+        <div class="main">
+    <article class="container-fluid">
+        <div class="row">
+            <div class="col col-main-content" id="doc-main-content">
+                                <ol class="breadcrumb">
+            <li class="breadcrumb-item">
+                <a href="/course/digitallogic">
+                    Digital Logic
+                </a>
+            </li>
+            <li class="breadcrumb-item active">Topic: VGA to HDMI</li>
+        </ol>
+    
+        <div>
+        <div class="title-box mb-3">
+            <h1>                
+                VGA to HDMI
+            </h1>
+            <h2>Use VGA to HDMI/DVI Converter IP</h2>
+        </div>
+        
+                    <div class="row mt-3 mb-3">
+                <div class="col text-left">
+                    <a rel="license" href="http://creativecommons.org/licenses/by-sa/4.0/">
+                        <img alt="Creative Commons License" style="border-width:0" src="https://i.creativecommons.org/l/by-sa/4.0/88x31.png">
+                    </a>
+                </div>
+                <div class="col text-right">
+                    <i class="fa fa-eye"></i>
+                    19067
+                </div>
+            </div>
+            </div>
+
+    <br>
+<p data-source-line="3">Real Digital boards include HDMI connectors, but HDMI display controllers are relatively complex and difficult to design. Real Digital offers a VGA-to-HDMI conversion IP block that allows a VGA controller to drive an HDMI monitor. Any VGA-compatible controller that produces HS, VS, VDE (Video Data Enable, de-asserted to identify refresh times) and the R, G, and B color signals (up to 8 bits each) can be used.</p>
+<figure data-source-line="5"><img src="/img/8d0a85c5f7481c40cabff5ba50fc88e4.svg" alt=""><figcaption>Figure 1. Block diagram of VGA to HDMI system</figcaption></figure>
+<p data-source-line="7">The VGA-to-HDMI IP block needs two clock signals – a “pixel clock” to define the time that each pixel is driven into the display, and a second, faster clock (5x the pixel clock) to manage internal resources. A 640x480 VGA display (also known as a 480p display) requires a 25MHx pixel clock, and a 125MHz 5X clock. Note the 5X clock is higher frequency than the FPGA’s 100MHz clock - the FPGA’s “clock management tile” (CMT) can be used to generate all required clock signals. (Note: The CMT can use a single clock source to generate a large number of stable and accurate clock signals, both faster and slower than the input clock. The CMT can be configured and instantiated using a “wizard” to define the required frequencies – see the linked document for more information.) <a class="btn btn-sm btn-success" href="/doc/ae6ce4fbf81065307776fd9d0911ec7d"><strong>Clocking Wizard</strong></a> <br></p>
+<p data-source-line="9">The VGA-to-HDMI block also contains four auxiliary input ports. These ports can optionally be used in copy protection schemes. If they are not used (typical), they can be tied to ground.</p>
+<p data-source-line="11">The outputs of the VGA-to-HDMI block are tied directly to the FPGA pins that drive an external HDMI buffer. Four main HDMI signals (clock and three data signals for R, G, and B) are output, and these signals use the “transition minimized differential signals” (TMDS) I/O standard. To achieve high data rates, each signal uses two wires that are driven oppositely (complimentarily) to each other, and each signal is encoded to minimize 1-0 and 0-1 transitions. Adding the following lines to the constraints file will ensure TMDS signaling is used.</p>
+<pre><code class="hljs"><span class="hljs-comment">#These constraints are for the Blackboard</span>
+<span class="hljs-attribute">set_property</span> -dict { <span class="hljs-attribute">PACKAGE_PIN</span> U19   IOSTANDARD TMDS_33 } [get_ports HDMI_CLK_N]; <span class="hljs-comment">#IO_L12N_T1_MRCC_34 Sch=HDMI_TX_CLK_N</span>
+<span class="hljs-attribute">set_property</span> -dict { <span class="hljs-attribute">PACKAGE_PIN</span> U18   IOSTANDARD TMDS_33 } [get_ports HDMI_CLK_P]; <span class="hljs-comment">#IO_L12P_T1_MRCC_34 Sch=HDMI_TX_CLK_P</span>
+
+<span class="hljs-attribute">set_property</span> -dict { <span class="hljs-attribute">PACKAGE_PIN</span> V18   IOSTANDARD TMDS_33 } [get_ports HDMI_D_N[<span class="hljs-number">0</span>]]; <span class="hljs-comment">#IO_L21N_T3_DQS_34 Sch=HDMI_TX0_N</span>
+<span class="hljs-attribute">set_property</span> -dict { <span class="hljs-attribute">PACKAGE_PIN</span> P18   IOSTANDARD TMDS_33 } [get_ports HDMI_D_N[<span class="hljs-number">1</span>]]; <span class="hljs-comment">#IO_L23N_T3_34 Sch=HDMI_TX1_N</span>
+<span class="hljs-attribute">set_property</span> -dict { <span class="hljs-attribute">PACKAGE_PIN</span> P19   IOSTANDARD TMDS_33 } [get_ports HDMI_D_N[<span class="hljs-number">2</span>]]; <span class="hljs-comment">#IO_L13N_T2_MRCC_34 Sch=HDMI_TX2_N</span>
+
+<span class="hljs-attribute">set_property</span> -dict { <span class="hljs-attribute">PACKAGE_PIN</span> V17   IOSTANDARD TMDS_33 } [get_ports HDMI_D_P[<span class="hljs-number">0</span>]]; <span class="hljs-comment">#IO_L21P_T3_DQS_34 Sch=HDMI_TX0_P</span>
+<span class="hljs-attribute">set_property</span> -dict { <span class="hljs-attribute">PACKAGE_PIN</span> N17   IOSTANDARD TMDS_33 } [get_ports HDMI_D_P[<span class="hljs-number">1</span>]]; <span class="hljs-comment">#IO_L23P_T3_34 Sch=HDMI_TX1_P</span>
+<span class="hljs-attribute">set_property</span> -dict { <span class="hljs-attribute">PACKAGE_PIN</span> N18   IOSTANDARD TMDS_33 } [get_ports HDMI_D_P[<span class="hljs-number">2</span>]]; <span class="hljs-comment">#IO_L13P_T2_MRCC_34 Sch=HDMI_TX2_P</span>
+</code></pre>
+<br>
+<h3 id="using-the-vga-to-hdmi-ip-core" data-source-line="29">Using the VGA-to-HDMI IP Core</h3>
+<p data-source-line="32">First, download and unzip the VGA-to-HDMI IP core: <a class="btn btn-sm btn-danger" href="/downloads/f61d342e68f314e5900b476e8396af6c.zip"><strong>HDMI/DVI IP Core 2020</strong></a></p>
+<br>
+<div class="row"><div class="col-md-4 col-sm-12"><p>Next, open the IP Catalog in Vivado’s Flow Navigator.</p>
+</div><div class="col-md-4"><figure><img src="/img/e87a933b1a6d13c8a1d7d2dfd6d35f46.png" alt=""></figure>
+</div></div><p data-source-line="44"><br> <br></p>
+<div class="row"><div class="col-md-5 col-sm-12"><p>Right click on “Add Repository”, and select the downloaded/unzipped folder that contains the IP core. This will place the core in the User repository.</p>
+</div><div class="col-md-7"><figure><img src="/img/1228baea67f0bf42b0dde45a5ba12a00.png" alt=""></figure>
+</div></div><div class="row"><div class="col-md-5 col-sm-12"><p>You will see that the core was added in the User Repository.</p>
+</div><div class="col-md-7"><figure><img src="/img/f320b5e63fc44cba68d0d3ec6359663b.png" alt=""></figure>
+</div></div><div class="row"><div class="col-md-5 col-sm-12"><p>Double-click on the IP core to bring up the customization box.</p>
+<p>Select the number of bits per color signal you will use (between 1 and 8), and select HDMI mode. Click OK to confirm your selections.</p>
+</div><div class="col-md-6"><figure><img src="/img/897c68e8818b9fb3984bea52bfa93a4e.png" alt=""></figure>
+</div></div><div class="row"><div class="col-md-6 col-sm-12"><p>Finally, click generate in the next dialogue box to create the IP block’s output products. Output products include the Verilog source files, and also a template you can cut/paste into your project source file to instantiate the IP block.  If you are curious, you can view the resulting source code, and see how everything is defined and connected.</p>
+</div><div class="col-md-5"><figure><img src="/img/4c52a1f13454ae2c4bfa493bd0ee3fbc.png" alt=""></figure>
+</div></div><div class="row"><div class="col-md-7 col-sm-12"><p>The IP Core will appear the Project Manager sources tab (you can always change any settings by double-clicking the IP core icon). Note there are four tabs at the botto of the Sources window in the Project Navigator. Click on the “IP sources” tab to view the IP core output products. If you expand the IP core, you will find a Verilog instantiation template that you can cut and paste into your top-level source file.</p>
+</div><div class="col-md-5"><figure><img src="/img/e53eb66f66a345962ded0449b0cfb79e.png" alt=""></figure>
+</div></div><p data-source-line="94">The code below is taken from the instantiation template (with some white space removed) to provide an example of instantiating the VGA-to-HDMI IP core (instantiation statements for the CMT and VGA IP blocks are also included). You can create higher resolution displays using the following pixel clock frequencies.</p>
+<ul data-source-line="96">
+<li>640 x 480 at 60Hz: 25MHz;</li>
+<li>800 x 600 at 60Hz: 40MHz;</li>
+<li>1024 x 768 at 60Hz: 65MHz;</li>
+<li>1280 x 720 at 60Hz (720p): 74.25MHz.</li>
+</ul>
+<pre><code class="hljs language-verilog"><span class="hljs-meta">`<span class="hljs-meta-keyword">timescale</span> 1ns / 1ps</span>
+
+<span class="hljs-keyword">module</span> vga_wrapper(
+	<span class="hljs-keyword">input</span> clk,
+	<span class="hljs-keyword">input</span> rst,
+	<span class="hljs-keyword">output</span> hdmi_clk_n,
+	<span class="hljs-keyword">output</span> hdmi_clk_p,
+	<span class="hljs-keyword">output</span> [<span class="hljs-number">2</span>:<span class="hljs-number">0</span>] hdmi_tx_n,
+	<span class="hljs-keyword">output</span> [<span class="hljs-number">2</span>:<span class="hljs-number">0</span>] hdmi_tx_p,
+);
+
+	<span class="hljs-keyword">wire</span> clk_25MHz, clk_125MHz;
+	<span class="hljs-keyword">wire</span> locked;
+	<span class="hljs-keyword">wire</span> hsync, vsync, vde;
+	<span class="hljs-keyword">wire</span> [<span class="hljs-number">7</span>:<span class="hljs-number">0</span>] red, green, blue;
+	<span class="hljs-keyword">wire</span> [<span class="hljs-number">9</span>:<span class="hljs-number">0</span>] x_pix, y_pix;
+
+	<span class="hljs-comment">//clock wizard configured with a 1x and 5x clock</span>
+	clk_wiz_0 clk_wiz (
+		<span class="hljs-variable">.clk_out1</span>(clk_25MHz),
+		<span class="hljs-variable">.clk_out2</span>(clk_125MHz),
+		<span class="hljs-variable">.reset</span>(rst),
+		<span class="hljs-variable">.locked</span>(locked),
+		<span class="hljs-variable">.clk_in1</span>(clk)
+	);
+
+
+	<span class="hljs-comment">//VGA Sync signal generator</span>
+	vga_sync vga (
+		<span class="hljs-variable">.clk</span>(clk_25MHz),
+		<span class="hljs-variable">.rst</span>(rst),
+		<span class="hljs-variable">.hsync</span>(hsync),
+		<span class="hljs-variable">.vsync</span>(vsync),
+		<span class="hljs-variable">.video_active</span>(vde),
+		<span class="hljs-variable">.px</span>(x_pix),
+		<span class="hljs-variable">.py</span>(y_pix)
+	);
+
+
+	<span class="hljs-comment">//Real Digital VGA to HDMI converter</span>
+	hdmi_tx_0 vga_to_hdmi (
+		<span class="hljs-comment">//Clocking and Reset</span>
+		<span class="hljs-variable">.pix_clk</span>(clk_25MHz),
+		<span class="hljs-variable">.pix_clkx5</span>(clk_125MHz),
+		<span class="hljs-variable">.pix_clk_locked</span>(locked),
+		<span class="hljs-comment">//Reset is active HIGH</span>
+		<span class="hljs-variable">.rst</span>(rst),
+
+		<span class="hljs-comment">//Color and Sync Signals</span>
+		<span class="hljs-variable">.red</span>(red),
+		<span class="hljs-variable">.green</span>(green),
+		<span class="hljs-variable">.blue</span>(blue),
+		<span class="hljs-variable">.hsync</span>(hsync),
+		<span class="hljs-variable">.vsync</span>(vsync),
+		<span class="hljs-variable">.vde</span>(vde),
+
+		<span class="hljs-comment">//aux Data (unused)</span>
+		<span class="hljs-variable">.aux0_din</span>(<span class="hljs-number">4&#x27;b0</span>),
+		<span class="hljs-variable">.aux1_din</span>(<span class="hljs-number">4&#x27;b0</span>),
+		<span class="hljs-variable">.aux2_din</span>(<span class="hljs-number">4&#x27;b0</span>),
+		<span class="hljs-variable">.ade</span>(<span class="hljs-number">1&#x27;b0</span>),
+
+		<span class="hljs-comment">//Differential outputs</span>
+		<span class="hljs-variable">.TMDS_CLK_P</span>(hdmi_clk_p),          
+		<span class="hljs-variable">.TMDS_CLK_N</span>(hdmi_clk_n),          
+		<span class="hljs-variable">.TMDS_DATA_P</span>(hdmi_tx_p),         
+		<span class="hljs-variable">.TMDS_DATA_N</span>(hdmi_tx_n)          
+	);
+
+<span class="hljs-keyword">endmodule</span>
+</code></pre>
+
+            </div>
+                            <div class="col col-toc">
+                    <nav class="sticky-top sticky" id="doc-toc">
+                    </nav>
+                </div>
+                    </div>
+    </article>
+</div>
+<div class="modal fade" id="docImagePreviewModal" tabindex="-1" role="dialog" aria-labelledby="imagePreview" aria-hidden="true">
+    <div class="modal-dialog modal-lg" role="document" style="max-width: 80vw;">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title"></h5>
+                <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                    <i class="fa fa-times close"></i>
+                </button>
+            </div>
+            <div class="modal-body text-center">
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-primary" data-dismiss="modal">Close</button>
+            </div>
+        </div>
+    </div>
+</div>
+    </main>
+
+<footer class="page-footer">
+    <div class="container-fluid">
+        <ul class="navbar-nav navbar-secondary">
+                </ul>
+        
+        <div class="company-info-blocks">
+        	<div class="block">
+        		<a class="brand" href="/">
+					<img class="logo-img" src="/images/RealDigital-logo-mono-white.svg" alt="RealDigital" />
+				</a>
+        	</div>
+        	
+        	<div class="block">
+        		<h1>Contact Us</h1>
+				<p><a href="mailto:contact@realdigital.org">contact@realdigital.org</a></p>
+				<p>(509) 336 9656</p>
+				<p>Mon - Fri: 9am - 5pm</p>
+			</div>
+			
+			<div class="block">
+				<h1>Our Location</h1>
+				<p>655 SW James Pl</p>
+				<p>Pullman WA 99163</p>
+				<p>USA</p>
+			</div>
+			
+			<div class="block copyright">
+				<h1>Copyright 2026 Real Digital.</h1>
+				<h1>All rights reserved.</h1>
+        	</div>
+        </div>
+    </div>
+</footer>
+
+<!-- additional js -->
+    <script src="/build/runtime.f7282a08.js"></script><script src="/build/177.3680f18f.js"></script><script src="/build/896.9c4445e6.js"></script><script src="/build/249.b3f48f86.js"></script><script src="/build/662.c78b4b33.js"></script><script src="/build/426.c4d4b0a2.js"></script><script src="/build/app.86000509.js"></script>
+</body>
+</html>

@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8" />
+    <link rel="icon" type="image/png" href="/images/favicon/RD_16.png" sizes="16x16" />
+    <link rel="icon" type="image/png" href="/images/favicon/RD_32.png" sizes="32x32" />
+    <link rel="icon" type="image/png" href="/images/favicon/RD_64.png" sizes="64x64" />
+    <link rel="icon" type="image/png" href="/images/favicon/RD_96.png" sizes="96x96" />
+    <link rel="icon" type="image/png" href="/images/favicon/RD_152.png" sizes="152x152" />
+    <link rel="icon" type="image/png" href="/images/favicon/RD_180.png" sizes="180x180" />
+    <link rel="icon" type="image/png" href="/images/favicon/RD_196.png" sizes="196x196" />
+    <link rel="icon" type="image/png" href="/images/favicon/RD_270.png" sizes="270x270" />
+    <link rel="apple-touch-icon" sizes="152x152" href="/images/favicon/RD_152.png">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Welcome to Real Digital</title>
+    <link rel="stylesheet" type="text/css" href="https://fonts.googleapis.com/css?family=Roboto:300,400,500,700|Roboto+Slab:400,700|Material+Icons" />    <link rel="stylesheet" href="https://use.fontawesome.com/releases/v5.0.8/css/solid.css" integrity="sha384-v2Tw72dyUXeU3y4aM2Y0tBJQkGfplr39mxZqlTBDUZAb9BGoC40+rdFCG0m10lXk" crossorigin="anonymous">
+            <link rel="stylesheet" href="/build/896.5069eeae.css"><link rel="stylesheet" href="/build/249.ea31862d.css"><link rel="stylesheet" href="/build/899.0edecea5.css">
+        <script>
+        (function(i,s,o,g,r,a,m){i['GoogleAnalyticsObject']=r;i[r]=i[r]||function(){
+            (i[r].q=i[r].q||[]).push(arguments)},i[r].l=1*new Date();a=s.createElement(o),
+            m=s.getElementsByTagName(o)[0];a.async=1;a.src=g;m.parentNode.insertBefore(a,m)
+        })(window,document,'script','//www.google-analytics.com/analytics.js','ga');
+        ga('create', 'UA-52236215-2', 'auto');
+        ga('send', 'pageview');
+    </script>
+</head>
+<body class="doc-page" >
+
+    
+    <nav class="navbar fixed-top navbar-dark bg-dark ">
+		<div class="navbar-header">
+		    <div class="navbar-brand-wrapper">
+                <a class="navbar-brand" href="/">
+                    <img class="logo-img" src="/images/RealDigital-logo-color_on_dark.svg" alt="RealDigital" />
+                </a>
+            </div>
+            <div class="navbar-toggler-wrapper">
+                <button class="navbar-toggler" type="button" data-toggle="collapse" data-target="#navbarNavDropdown"
+                        aria-controls="navbarNavDropdown" aria-expanded="false" aria-label="Toggle navigation">
+                    <span class="navbar-toggler-icon"></span>
+                    <span class="navbar-toggler-icon"></span>
+                    <span class="navbar-toggler-icon"></span>
+                </button>
+            </div>
+                            <button type="button" class="btn btn-link">
+                    <a href="/login" title="Sign In">
+                        <i class="far fa-user"></i>
+                    </a>
+                </button>
+            		</div>
+		<div class="collapse navbar-collapse" id="navbarNavDropdown">
+		    <div class="navbar-nav-wrapper container-fluid">
+                <ul class="navbar-nav">
+                                            <li class="nav-item dropdown">
+                                                          <a class="nav-link" href="/about">
+                                  About
+                              </a>
+                                                    </li>
+                                    </ul>
+            </div>
+		</div>
+    </nav>
+
+    <main>
+                
+        <div class="main">
+    <article class="container-fluid">
+        <div class="row">
+            <div class="col col-main-content" id="doc-main-content">
+                                <ol class="breadcrumb">
+            <li class="breadcrumb-item">
+                <a href="/course/embeddedsystem">
+                    Digital Systems
+                </a>
+            </li>
+            <li class="breadcrumb-item active">Topic: Analog and Digital Displays</li>
+        </ol>
+    
+        <div>
+        <div class="title-box mb-3">
+            <h1>                
+                Analog and Digital Displays
+            </h1>
+            <h2>Background</h2>
+        </div>
+        
+                    <div class="row mt-3 mb-3">
+                <div class="col text-left">
+                    <a rel="license" href="http://creativecommons.org/licenses/by-sa/4.0/">
+                        <img alt="Creative Commons License" style="border-width:0" src="https://i.creativecommons.org/l/by-sa/4.0/88x31.png">
+                    </a>
+                </div>
+                <div class="col text-right">
+                    <i class="fa fa-eye"></i>
+                    22009
+                </div>
+            </div>
+            </div>
+
+    <h2 id="background" data-source-line="1">Background</h2>
+<p data-source-line="3">When computers became widespread in the 1980’s, cathode ray tubes (CRTs) were the only viable display devices. Manufacturers needed to produce displays that could be used with any given computer, and that drove the need for industry-wide specifications. The VESA organization was formed in 1987 to produce such specifications, and VESA quickly grew into the dominant (and only) specification body. VESA produced “analog” specifications for higher resolution CRTs until 2006, and then switched to their “digital” Display Port specification. About that same time (2003), the HMDI organization formed and promoted their own digital display specification. Both digital specifications grew from the analog specifications that targeted CRT displays, so some background information on analog/CRT displays is useful.</p>
+<h3 id="analog-displays-and-controllers" data-source-line="5">Analog Displays and Controllers</h3>
+<p data-source-line="7">Early computer displays used CRTs. CRTs use amplitude-modulated moving electron beams (or cathode rays) to display information on a phosphor-coated screen. Three identical electron beams (one for red, one for blue, and one for green) are shot from finely-pointed cathodes (called electron guns) at one end of the tube, and they accelerate towards the phosphor-coated and electrically charged display surface at the other end. The beams impact and excite the colored phosphor that coats the inner side of the display surface in just a few nanoseconds, and they leave a glowing presence for several hundred microseconds after the beam is removed.</p>
+<p data-source-line="9">A 20KV+ electrostatic field between the cathodes and the display surface (the anode) pulls electrons towards the display surface, and electromagnetic “deflection” circuits steer these electron beams (called cathode rays) as they travel through the tube. The deflection circuits work by driving a linearly increasing current through a fixed coil of wire wrapped around the cathode tube. The resulting electromagnet generates an increasing magnetic field, and that field forces the cathode ray to curve to an increasing degree. By controlling the deflection current, the cathode ray can be sent to any spot on the display.</p>
+<figure data-source-line="12"><img src="/img/12c14f292de7de992a6e8e54f49bd43c.svg" alt=""><figcaption>Figure 1. CRT display.</figcaption></figure>
+<p data-source-line="14">One electromagnetic deflection circuit forces the electron beam to travel from side to side across the display surface at a relatively high frequency (about 30KHz) to produce display rows, and a second deflection circuit forces the beam to travel from the top to bottom of the display at about 60Hz to produce display frames. Working together, these two deflection circuits direct the beam through every pixel area on the display 60 times each second (this top-to-bottom, side-to-side screen-painting path of the beam is known as a raster pattern).</p>
+<p data-source-line="16">Current through the electron guns sets the intensity of the cathode ray, and the video signal sets the current through the electron gun. Therefore, the video signal sets the brightness of any given pixel. As the cathode ray traverses a given pixel location, the video signal amplitude at that exact time determines the brightness of that pixel. A video controller circuit must establish a stable, repeating current through the deflection circuits to create a stable display, and it must ensure the video signal is synchronized to the deflection circuits so the correct video signal amplitude is applied at the right time.</p>
+<p data-source-line="18">Information is only displayed when the beam is moving in one direction (left to right and top to bottom), and not during the time the beam is reset back to the left or top edge of the display. Typically, about 20% of the time spent scanning the display surface is needed to reset the beams (called beam retrace). During retrace, no information can be displayed, and so these retrace times are called “blanking” periods. The controller circuit must allow adequate time for information display and for retrace periods.</p>
+<p data-source-line="20">CRT deflection circuits were designed to support different sized raster patterns (that is, different numbers of rows and columns). A timing signal called Horizontal Sync (HS) sets the frequency for the CRT’s horizontal deflection circuit, and a second signal called Vertical Sync (VS) sets the vertical deflection frequency. Both signals are 3V-5V digital signals, with small pulses at the desired frequency. Those pulses tune the deflection circuits to an exact frequency, and they ensure its stability. A display controller circuits must produce these synchronizing pulses at the desired frequency, and it must also ensure that video data is applied to the electron guns at the correct time.</p>
+<p data-source-line="22">The display controller uses a pixel clock to set the time that each pixel is active. A horizontal counter counts some number of pixel clocks per row, and then generates a pulse at the end of each row to reset the horizontal deflection circuit. A second counter (the vertical counter) counts some number of rows per frame, and then generates a pulse to reset the vertical deflection circuit. Both counters must count out more pixels (or more rows) than are displayed, to allow for beam retrace time. Note that every pixel on the display will have a unique address formed by the contents of the horizontal and vertical counters; about 80% of the addresses will correspond to a displayable pixel, and about 20% to retrace.</p>
+<p data-source-line="24">Video data typically comes from one or more memory bytes assigned to each pixel location. The controller can use the address formed by the horizontal and vertical counters to index into video memory as the beams move across the display, and retrieve and apply video data at precisely the time the electron beam is moving across a given pixel.</p>
+<figure data-source-line="27"><img src="/img/d744087e94836092de8fce8bce34efec.svg" alt=""><figcaption>Figure 2. VGA raster pattern and synchronization.</figcaption></figure>
+<div class="row"><div class="col-md-7"><p>Analog display systems use a blue 15-pin “D-sub” connector to transport the five required signals, including the Horizontal Sync (HS) and Vertical Sync (VS) timing signals that control the CRT deflection circuits, and the Red ( R), Green (G) and Blue (B) data signals that control pixel brightness. Data signals are analog signals that range from 0V-0.7V, and they are applied directly to the electron guns – the higher the voltage, the brighter the pixel.</p>
+</div><div class="col-lg-4"><figure><img src="/img/7672e6f4f4e3ebd202cb2bfe6ad02449.svg" alt=""><figcaption>Figure 3. VGA/Analog display connector pinout</figcaption></figure>
+</div></div><p data-source-line="39">All necessary timing and control signals can be produced using a set of comparators and two counters. In the figure below, PX and PY are the X and Y screen coordinates – they can be used to index into memory, or to create images in given screen areas. More information on VGA signals and timings can be found in the VESA specification here: <a href="https://app.box.com/s/vcocw3z73ta09txiskj7cnk6289j356b/file/204570761737">https://app.box.com/s/vcocw3z73ta09txiskj7cnk6289j356b/file/204570761737</a></p>
+<figure data-source-line="42"><img src="/img/6fa543f094ebadff735492bc65bf3953.svg" alt=""><figcaption>Figure 4. VGA controller block diagram.</figcaption></figure>
+<h3 id="digital-displays-and-controllers" data-source-line="45">Digital Displays and Controllers</h3>
+<p data-source-line="47">Two main specifications exist for digital displays and controllers – Display Port, owned and maintained by VESA, and HDMI, owned and maintained by the HDMI organization. Both standards are in general use, both support very high resolution displays, and both use high-speed TMDS signaling (TMDS stands for Transition Minimized Differential Signals). TMDS signals can run into the GHz range needed for 4K and beyond displays.</p>
+<p data-source-line="49">HDMI controllers maintain the concept of a pixel clock and three color signals (R, G, B). The pixel clock defines each pixel time, but the color data is sent as a TMDS encoded digital word (and so the color data must run at a much higher frequency, since each pixel needs up to 8 bits per color). Like with analog displays, pixel data must be sent at precisely the right time in order to align with the correct pixel position.</p>
+<p data-source-line="51">Digital displays do not require any retrace – the pixel at the start of one row could immediately follow the pixel at the end of the preceding row. Nevertheless, HDMI controllers use far more pixel clocks per frame than there are displayable pixels. The extra clocks (about 15% of the total clocks per frame) are used to move audio and other control data. The same TMDS signals used to transport video data are repurposed to transport other data during the non-displayed pixel clocks.</p>
+<p data-source-line="53">While it is certainly possible to design a digital display controller, it is not trivial. Real Digital provides a VGA-to-HDMI IP block that allows a simpler analog/VGA controller to drive an HDMI monitor. Using this IP block, users can design a VGA-compatible controller that produces HS, VS, the R, G, and B color signals (and each color can be defined by 1 to 8 bits), and an additional Video Data Enable (VDE) signal (VDE is driven high when valid video data is present, and low during blanking periods).</p>
+
+            </div>
+                            <div class="col col-toc">
+                    <nav class="sticky-top sticky" id="doc-toc">
+                    </nav>
+                </div>
+                    </div>
+    </article>
+</div>
+<div class="modal fade" id="docImagePreviewModal" tabindex="-1" role="dialog" aria-labelledby="imagePreview" aria-hidden="true">
+    <div class="modal-dialog modal-lg" role="document" style="max-width: 80vw;">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title"></h5>
+                <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                    <i class="fa fa-times close"></i>
+                </button>
+            </div>
+            <div class="modal-body text-center">
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-primary" data-dismiss="modal">Close</button>
+            </div>
+        </div>
+    </div>
+</div>
+    </main>
+
+<footer class="page-footer">
+    <div class="container-fluid">
+        <ul class="navbar-nav navbar-secondary">
+                </ul>
+        
+        <div class="company-info-blocks">
+        	<div class="block">
+        		<a class="brand" href="/">
+					<img class="logo-img" src="/images/RealDigital-logo-mono-white.svg" alt="RealDigital" />
+				</a>
+        	</div>
+        	
+        	<div class="block">
+        		<h1>Contact Us</h1>
+				<p><a href="mailto:contact@realdigital.org">contact@realdigital.org</a></p>
+				<p>(509) 336 9656</p>
+				<p>Mon - Fri: 9am - 5pm</p>
+			</div>
+			
+			<div class="block">
+				<h1>Our Location</h1>
+				<p>655 SW James Pl</p>
+				<p>Pullman WA 99163</p>
+				<p>USA</p>
+			</div>
+			
+			<div class="block copyright">
+				<h1>Copyright 2026 Real Digital.</h1>
+				<h1>All rights reserved.</h1>
+        	</div>
+        </div>
+    </div>
+</footer>
+
+<!-- additional js -->
+    <script src="/build/runtime.f7282a08.js"></script><script src="/build/177.3680f18f.js"></script><script src="/build/896.9c4445e6.js"></script><script src="/build/249.b3f48f86.js"></script><script src="/build/662.c78b4b33.js"></script><script src="/build/426.c4d4b0a2.js"></script><script src="/build/app.86000509.js"></script>
+</body>
+</html>

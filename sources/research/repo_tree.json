@@ -1,0 +1,83 @@
+{
+  "sha": "2336232b3e5dd601f3955e6dba9c353d296dd3d7",
+  "url": "https://api.github.com/repos/proto17/RealDigital_BooleanBoard/git/trees/2336232b3e5dd601f3955e6dba9c353d296dd3d7",
+  "tree": [
+    {
+      "path": "README.md",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "cda3a965ece601dfda5068c7ee95b1ea97a4f049",
+      "size": 1211,
+      "url": "https://api.github.com/repos/proto17/RealDigital_BooleanBoard/git/blobs/cda3a965ece601dfda5068c7ee95b1ea97a4f049"
+    },
+    {
+      "path": "boards",
+      "mode": "040000",
+      "type": "tree",
+      "sha": "ea0247b328972e20670ce2e194a52c247f11234b",
+      "url": "https://api.github.com/repos/proto17/RealDigital_BooleanBoard/git/trees/ea0247b328972e20670ce2e194a52c247f11234b"
+    },
+    {
+      "path": "boards/RealDigital",
+      "mode": "040000",
+      "type": "tree",
+      "sha": "0469554ffe98c263095dfc5cf157683f33f358a8",
+      "url": "https://api.github.com/repos/proto17/RealDigital_BooleanBoard/git/trees/0469554ffe98c263095dfc5cf157683f33f358a8"
+    },
+    {
+      "path": "boards/RealDigital/Boolean",
+      "mode": "040000",
+      "type": "tree",
+      "sha": "e747fb644b95b392455e629faf44ba9a9be9fd29",
+      "url": "https://api.github.com/repos/proto17/RealDigital_BooleanBoard/git/trees/e747fb644b95b392455e629faf44ba9a9be9fd29"
+    },
+    {
+      "path": "boards/RealDigital/Boolean/1.0",
+      "mode": "040000",
+      "type": "tree",
+      "sha": "18246eb8755b4332d68e692ca4934a13c152eb31",
+      "url": "https://api.github.com/repos/proto17/RealDigital_BooleanBoard/git/trees/18246eb8755b4332d68e692ca4934a13c152eb31"
+    },
+    {
+      "path": "boards/RealDigital/Boolean/1.0/board.xml",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "0139923ee53ce5cc8d7c5de659b62b3050910e01",
+      "size": 40993,
+      "url": "https://api.github.com/repos/proto17/RealDigital_BooleanBoard/git/blobs/0139923ee53ce5cc8d7c5de659b62b3050910e01"
+    },
+    {
+      "path": "boards/RealDigital/Boolean/1.0/boolean_board.png",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "3e9288d40f165adf494ecedede31e12e38e203ce",
+      "size": 1253509,
+      "url": "https://api.github.com/repos/proto17/RealDigital_BooleanBoard/git/blobs/3e9288d40f165adf494ecedede31e12e38e203ce"
+    },
+    {
+      "path": "boards/RealDigital/Boolean/1.0/part0_pins.xml",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "53a80b2ba5f3dda45047a07f8f8c3a920516742f",
+      "size": 9986,
+      "url": "https://api.github.com/repos/proto17/RealDigital_BooleanBoard/git/blobs/53a80b2ba5f3dda45047a07f8f8c3a920516742f"
+    },
+    {
+      "path": "boards/RealDigital/Boolean/1.0/preset.xml",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "e05c0da4e208b311e814d6d740c962b395ae006a",
+      "size": 37281,
+      "url": "https://api.github.com/repos/proto17/RealDigital_BooleanBoard/git/blobs/e05c0da4e208b311e814d6d740c962b395ae006a"
+    },
+    {
+      "path": "boards/RealDigital/Boolean/1.0/xitem.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "e39fd4f6b40cc53d5fc381a67cc323d2e0ac9c08",
+      "size": 783,
+      "url": "https://api.github.com/repos/proto17/RealDigital_BooleanBoard/git/blobs/e39fd4f6b40cc53d5fc381a67cc323d2e0ac9c08"
+    }
+  ],
+  "truncated": false
+}

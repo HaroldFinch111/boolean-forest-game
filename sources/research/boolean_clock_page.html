@@ -1,0 +1,240 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8" />
+    <link rel="icon" type="image/png" href="/images/favicon/RD_16.png" sizes="16x16" />
+    <link rel="icon" type="image/png" href="/images/favicon/RD_32.png" sizes="32x32" />
+    <link rel="icon" type="image/png" href="/images/favicon/RD_64.png" sizes="64x64" />
+    <link rel="icon" type="image/png" href="/images/favicon/RD_96.png" sizes="96x96" />
+    <link rel="icon" type="image/png" href="/images/favicon/RD_152.png" sizes="152x152" />
+    <link rel="icon" type="image/png" href="/images/favicon/RD_180.png" sizes="180x180" />
+    <link rel="icon" type="image/png" href="/images/favicon/RD_196.png" sizes="196x196" />
+    <link rel="icon" type="image/png" href="/images/favicon/RD_270.png" sizes="270x270" />
+    <link rel="apple-touch-icon" sizes="152x152" href="/images/favicon/RD_152.png">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Welcome to Real Digital</title>
+    <link rel="stylesheet" type="text/css" href="https://fonts.googleapis.com/css?family=Roboto:300,400,500,700|Roboto+Slab:400,700|Material+Icons" />    <link rel="stylesheet" href="https://use.fontawesome.com/releases/v5.0.8/css/solid.css" integrity="sha384-v2Tw72dyUXeU3y4aM2Y0tBJQkGfplr39mxZqlTBDUZAb9BGoC40+rdFCG0m10lXk" crossorigin="anonymous">
+            <link rel="stylesheet" href="/build/896.5069eeae.css"><link rel="stylesheet" href="/build/249.ea31862d.css"><link rel="stylesheet" href="/build/899.0edecea5.css">
+        <script>
+        (function(i,s,o,g,r,a,m){i['GoogleAnalyticsObject']=r;i[r]=i[r]||function(){
+            (i[r].q=i[r].q||[]).push(arguments)},i[r].l=1*new Date();a=s.createElement(o),
+            m=s.getElementsByTagName(o)[0];a.async=1;a.src=g;m.parentNode.insertBefore(a,m)
+        })(window,document,'script','//www.google-analytics.com/analytics.js','ga');
+        ga('create', 'UA-52236215-2', 'auto');
+        ga('send', 'pageview');
+    </script>
+</head>
+<body class="doc-page" >
+
+    
+    <nav class="navbar fixed-top navbar-dark bg-dark ">
+		<div class="navbar-header">
+		    <div class="navbar-brand-wrapper">
+                <a class="navbar-brand" href="/">
+                    <img class="logo-img" src="/images/RealDigital-logo-color_on_dark.svg" alt="RealDigital" />
+                </a>
+            </div>
+            <div class="navbar-toggler-wrapper">
+                <button class="navbar-toggler" type="button" data-toggle="collapse" data-target="#navbarNavDropdown"
+                        aria-controls="navbarNavDropdown" aria-expanded="false" aria-label="Toggle navigation">
+                    <span class="navbar-toggler-icon"></span>
+                    <span class="navbar-toggler-icon"></span>
+                    <span class="navbar-toggler-icon"></span>
+                </button>
+            </div>
+                            <button type="button" class="btn btn-link">
+                    <a href="/login" title="Sign In">
+                        <i class="far fa-user"></i>
+                    </a>
+                </button>
+            		</div>
+		<div class="collapse navbar-collapse" id="navbarNavDropdown">
+		    <div class="navbar-nav-wrapper container-fluid">
+                <ul class="navbar-nav">
+                                            <li class="nav-item dropdown">
+                                                          <a class="nav-link" href="/about">
+                                  About
+                              </a>
+                                                    </li>
+                                    </ul>
+            </div>
+		</div>
+    </nav>
+
+    <main>
+                
+        <div class="main">
+    <article class="container-fluid">
+        <div class="row">
+            <div class="col col-main-content" id="doc-main-content">
+                                <ol class="breadcrumb">
+            <li class="breadcrumb-item">
+                <a href="/course/embeddedsystem">
+                    Digital Systems
+                </a>
+            </li>
+            <li class="breadcrumb-item active">Tutorial: Clocking Wizard</li>
+        </ol>
+    
+        <div>
+        <div class="title-box mb-3">
+            <h1>                
+                Clocking Wizard
+            </h1>
+            <h2>Using the Clocking Wizard to produce system clocks</h2>
+        </div>
+        
+                    <div class="row mt-3 mb-3">
+                <div class="col text-left">
+                    <a rel="license" href="http://creativecommons.org/licenses/by-sa/4.0/">
+                        <img alt="Creative Commons License" style="border-width:0" src="https://i.creativecommons.org/l/by-sa/4.0/88x31.png">
+                    </a>
+                </div>
+                <div class="col text-right">
+                    <i class="fa fa-eye"></i>
+                    25578
+                </div>
+            </div>
+            </div>
+
+    <p data-source-line="1">Xilinx provides a number of free-to-use IP blocks that can greatly aid and accelerate various design projects, and one of the most useful is the Clock Management Tile (CMT). All of the CMTs in the FPGA (there are several) contain a mixed-mode clock manager (MMCM) that can generate a wide range of output clock signals from a single input clock. Each CMT can output up to seven independant clock signals. They can be faster or slower than in the input clock, and they can have precise phase control, good stability, and low jitter.</p>
+<p data-source-line="3">Vivado’s Clocking Wizard is an easy way to configure a CMT to produce any required clock signals. The Wizard lets you enter your desired clock frequencies and select a few signal properties, and then it produces a Verilog module that you can include in your design. This document illustrates using the Wizard to define a given clock output.</p>
+<p data-source-line="5">In the Project Manager/Flow Navigator window in Vivado, click on the IP Catalog to view the available IP Blocks. Expand “FPGA Features and Design” and select the Clocking Wizard from the Clocking pull-down.</p>
+<figure data-source-line="7"><img src="/img/ab69fa94cca39491d87dc502be004a9d.png" alt=""></figure>
+<p data-source-line="9">Double-click on the Clocking Wizard entry to start the Wizard.</p>
+<figure data-source-line="11"><img src="/img/3d6af05bbf160741544055599d6bfde4.png" alt=""></figure>
+<p data-source-line="13">Notice there are five tabs at the top of the interface – we will enter information into the first two (Clocking Options and Output Clocks).</p>
+<p data-source-line="15">In the <strong>Clocking Options</strong> tab, leave the default settings for Primitive (MMCM), Clocking Features (Frequency Synthesis and Phase Alignment), and Jitter (Balanced). These settings are the most typical for most clock signals. In the Input Clock Information panel, enter your system’s input clock frequency (100MHz for Real Digital boards), and leave the defaults for Jitter (UI) and Source (Single ended clock capable pin).</p>
+<figure data-source-line="17"><img src="/img/152096bc460973655f2845f6e9f23de6.png" alt=""></figure>
+<p data-source-line="19">In the <strong>Output Clocks</strong> tab, you can define up to seven output clocks by entering the desired output frequencies in the “Requested” boxes under Output Freq (MHz). For a VGA controller and VGA-to-HDMI block, two clocks (25MHz and 125MHz) are needed. In the example shown, two random clocks were requested. Based on the requested target frequencies, the Wizard will produce the closest attainable output frequencies. Note that not all frequencies can be produced exactly due to the limited precision achievable when multiplying and dividing clock frequencies. If, for example, 17.724MHz was entered as shown, the “Actual” box will show 25.72260MHz – that is the closest frequency that is possible to produce. Likewise, you can enter a requested clock phase (0 means no phase delay) and duty cycle (50 means the clock waveform is high 50% of the time), and the Wizard will report the closest attainable result.</p>
+<p data-source-line="21">Leave the defaults for the remaining selections (Automatic Control On-Chip tells the CMT to use it’s internal resources, and enabling the <code>reset</code> input and <code>locked</code> output make the resulting Verilog module compatible with other IP blocks).</p>
+<figure data-source-line="23"><img src="/img/a8de136b2736ff538f291d1f1aa3208b.png" alt=""></figure>
+<p data-source-line="25">Click OK to accept the parameters you’ve entered, and then click Generate in the next window to have the Wizard generate the “output products”.</p>
+<figure data-source-line="27"><img src="/img/2a761ff5a2054acc8d009fccd0d945d6.png" alt=""></figure>
+<p data-source-line="29">Output products include the Verilog source files, and also a template you can cut/paste into your project source file to instantiate the IP block. If you are curious, you can view the resulting code, find the instantiation of the CMT, and see the divider values (and other parameters) the Wizard populated. To view the instantiation template, select the “IP Sources” tab at the bottom of the the Sources window in the Project Manager.</p>
+<figure data-source-line="31"><img src="/img/3bd7c2779268ae1825fc89bd81542bb1.png" alt=""></figure>
+<p data-source-line="33">Expand the Clocking Wizard IP, and open the .veo file in the Instantiation Template directory.</p>
+<figure data-source-line="35"><img src="/img/44fe921729972a848aed79a3cea0ce88.png" alt=""></figure>
+<p data-source-line="37">Template Verilog code you can cut and paste into your project is near the bottom of the file.</p>
+<figure data-source-line="39"><img src="/img/e4db305598bfbc1b2edbc0881460b9ea.png" alt=""></figure>
+<p data-source-line="41">At any time, you can rerun the Wizard to make changes to the IP block.</p>
+<p data-source-line="43">Finally, you can instantiate the IP block in your project, just like you’d instantiate any other component (be sure the input clock you connect to the IP core matches the input clock you specified when configuring the IP core).</p>
+<p data-source-line="45">The IP block includes an optional reset signal, and its polarity is configurable in the Wizard. The block also includes a ‘locked’ output. The locked signal indicates the MCMM is producing a stable and reliable clock - some IP blocks check this input, and will only operate when it is asserted.</p>
+<p data-source-line="47">The Verilog code below provides and example of instantiating a CMT IP block produced by the clocking wizard. The code uses the template produced in the example shown above.</p>
+<pre><code class="hljs language-verilog"><span class="hljs-keyword">module</span> count_div(
+	<span class="hljs-keyword">input</span> pin_clk,
+	<span class="hljs-keyword">input</span> rst,
+	<span class="hljs-keyword">output</span> A_out,B_out
+);
+
+	<span class="hljs-keyword">wire</span> clk_A;
+	<span class="hljs-keyword">wire</span> clk_B;
+	<span class="hljs-keyword">wire</span> wiz_lock;
+
+	<span class="hljs-keyword">wire</span> [<span class="hljs-number">7</span>:<span class="hljs-number">0</span>] count_A, count_B;
+
+	<span class="hljs-keyword">assign</span> A_out = count_A &gt; <span class="hljs-number">63</span>;
+	
+	<span class="hljs-keyword">assign</span> B_out = count_B &gt; <span class="hljs-number">63</span>;
+
+	
+	clk_wiz_0 inst_clk_wiz
+	(
+	<span class="hljs-comment">// Clock out ports</span>
+	<span class="hljs-variable">.clk_out1</span>(clk_A),     <span class="hljs-comment">// output clk_out1</span>
+	<span class="hljs-variable">.clk_out2</span>(clk_B),     <span class="hljs-comment">// output clk_out2</span>
+	<span class="hljs-comment">// Status and control signals</span>
+	<span class="hljs-variable">.reset</span>(rst), <span class="hljs-comment">// input reset</span>
+	<span class="hljs-variable">.locked</span>(wiz_lock),       <span class="hljs-comment">// output locked</span>
+	<span class="hljs-comment">// Clock in ports</span>
+	<span class="hljs-variable">.clk_in1</span>(pin_clk)		<span class="hljs-comment">//input clk_in1</span>
+	);      
+
+	
+	<span class="hljs-comment">//8-bit counter run by clock output 1</span>
+	counter cntA
+	(
+		<span class="hljs-variable">.clk</span>(clk_A),
+		<span class="hljs-variable">.rst</span>(!wiz_lock),
+		<span class="hljs-variable">.en</span>(<span class="hljs-number">1</span>),
+		<span class="hljs-variable">.count</span>(count_A)
+	);
+	
+	<span class="hljs-comment">//8-bit counter run by clock output 2</span>
+	counter cntB
+	(
+		<span class="hljs-variable">.clk</span>(clk_B),
+		<span class="hljs-variable">.rst</span>(!wiz_lock),
+		<span class="hljs-variable">.en</span>(<span class="hljs-number">1</span>),
+		<span class="hljs-variable">.count</span>(count_B)
+	);
+	
+<span class="hljs-keyword">endmodule</span>
+</code></pre>
+
+            </div>
+                            <div class="col col-toc">
+                    <nav class="sticky-top sticky" id="doc-toc">
+                    </nav>
+                </div>
+                    </div>
+    </article>
+</div>
+<div class="modal fade" id="docImagePreviewModal" tabindex="-1" role="dialog" aria-labelledby="imagePreview" aria-hidden="true">
+    <div class="modal-dialog modal-lg" role="document" style="max-width: 80vw;">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title"></h5>
+                <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                    <i class="fa fa-times close"></i>
+                </button>
+            </div>
+            <div class="modal-body text-center">
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-primary" data-dismiss="modal">Close</button>
+            </div>
+        </div>
+    </div>
+</div>
+    </main>
+
+<footer class="page-footer">
+    <div class="container-fluid">
+        <ul class="navbar-nav navbar-secondary">
+                </ul>
+        
+        <div class="company-info-blocks">
+        	<div class="block">
+        		<a class="brand" href="/">
+					<img class="logo-img" src="/images/RealDigital-logo-mono-white.svg" alt="RealDigital" />
+				</a>
+        	</div>
+        	
+        	<div class="block">
+        		<h1>Contact Us</h1>
+				<p><a href="mailto:contact@realdigital.org">contact@realdigital.org</a></p>
+				<p>(509) 336 9656</p>
+				<p>Mon - Fri: 9am - 5pm</p>
+			</div>
+			
+			<div class="block">
+				<h1>Our Location</h1>
+				<p>655 SW James Pl</p>
+				<p>Pullman WA 99163</p>
+				<p>USA</p>
+			</div>
+			
+			<div class="block copyright">
+				<h1>Copyright 2026 Real Digital.</h1>
+				<h1>All rights reserved.</h1>
+        	</div>
+        </div>
+    </div>
+</footer>
+
+<!-- additional js -->
+    <script src="/build/runtime.f7282a08.js"></script><script src="/build/177.3680f18f.js"></script><script src="/build/896.9c4445e6.js"></script><script src="/build/249.b3f48f86.js"></script><script src="/build/662.c78b4b33.js"></script><script src="/build/426.c4d4b0a2.js"></script><script src="/build/app.86000509.js"></script>
+</body>
+</html>

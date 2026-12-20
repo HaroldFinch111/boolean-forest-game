@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8" />
+    <link rel="icon" type="image/png" href="/images/favicon/RD_16.png" sizes="16x16" />
+    <link rel="icon" type="image/png" href="/images/favicon/RD_32.png" sizes="32x32" />
+    <link rel="icon" type="image/png" href="/images/favicon/RD_64.png" sizes="64x64" />
+    <link rel="icon" type="image/png" href="/images/favicon/RD_96.png" sizes="96x96" />
+    <link rel="icon" type="image/png" href="/images/favicon/RD_152.png" sizes="152x152" />
+    <link rel="icon" type="image/png" href="/images/favicon/RD_180.png" sizes="180x180" />
+    <link rel="icon" type="image/png" href="/images/favicon/RD_196.png" sizes="196x196" />
+    <link rel="icon" type="image/png" href="/images/favicon/RD_270.png" sizes="270x270" />
+    <link rel="apple-touch-icon" sizes="152x152" href="/images/favicon/RD_152.png">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Welcome to Real Digital</title>
+    <link rel="stylesheet" type="text/css" href="https://fonts.googleapis.com/css?family=Roboto:300,400,500,700|Roboto+Slab:400,700|Material+Icons" />    <link rel="stylesheet" href="https://use.fontawesome.com/releases/v5.0.8/css/solid.css" integrity="sha384-v2Tw72dyUXeU3y4aM2Y0tBJQkGfplr39mxZqlTBDUZAb9BGoC40+rdFCG0m10lXk" crossorigin="anonymous">
+            <link rel="stylesheet" href="/build/896.5069eeae.css"><link rel="stylesheet" href="/build/249.ea31862d.css"><link rel="stylesheet" href="/build/899.0edecea5.css">
+        <script>
+        (function(i,s,o,g,r,a,m){i['GoogleAnalyticsObject']=r;i[r]=i[r]||function(){
+            (i[r].q=i[r].q||[]).push(arguments)},i[r].l=1*new Date();a=s.createElement(o),
+            m=s.getElementsByTagName(o)[0];a.async=1;a.src=g;m.parentNode.insertBefore(a,m)
+        })(window,document,'script','//www.google-analytics.com/analytics.js','ga');
+        ga('create', 'UA-52236215-2', 'auto');
+        ga('send', 'pageview');
+    </script>
+</head>
+<body class="doc-page" >
+
+    
+    <nav class="navbar fixed-top navbar-dark bg-dark ">
+		<div class="navbar-header">
+		    <div class="navbar-brand-wrapper">
+                <a class="navbar-brand" href="/">
+                    <img class="logo-img" src="/images/RealDigital-logo-color_on_dark.svg" alt="RealDigital" />
+                </a>
+            </div>
+            <div class="navbar-toggler-wrapper">
+                <button class="navbar-toggler" type="button" data-toggle="collapse" data-target="#navbarNavDropdown"
+                        aria-controls="navbarNavDropdown" aria-expanded="false" aria-label="Toggle navigation">
+                    <span class="navbar-toggler-icon"></span>
+                    <span class="navbar-toggler-icon"></span>
+                    <span class="navbar-toggler-icon"></span>
+                </button>
+            </div>
+                            <button type="button" class="btn btn-link">
+                    <a href="/login" title="Sign In">
+                        <i class="far fa-user"></i>
+                    </a>
+                </button>
+            		</div>
+		<div class="collapse navbar-collapse" id="navbarNavDropdown">
+		    <div class="navbar-nav-wrapper container-fluid">
+                <ul class="navbar-nav">
+                                            <li class="nav-item dropdown">
+                                                          <a class="nav-link" href="/about">
+                                  About
+                              </a>
+                                                    </li>
+                                    </ul>
+            </div>
+		</div>
+    </nav>
+
+    <main>
+                
+        <div class="main">
+    <article class="container-fluid">
+        <div class="row">
+            <div class="col col-main-content" id="doc-main-content">
+                        
+        <div>
+        <div class="title-box mb-3">
+            <h1>                
+                Servo Motors
+            </h1>
+            <h2>An Overview of Servomotors and Servo Control</h2>
+        </div>
+        
+                    <div class="row mt-3 mb-3">
+                <div class="col text-left">
+                    <a rel="license" href="http://creativecommons.org/licenses/by-sa/4.0/">
+                        <img alt="Creative Commons License" style="border-width:0" src="https://i.creativecommons.org/l/by-sa/4.0/88x31.png">
+                    </a>
+                </div>
+                <div class="col text-right">
+                    <i class="fa fa-eye"></i>
+                    11978
+                </div>
+            </div>
+            </div>
+
+    <p data-source-line="1">A servomotor is an electronic positioning system that can rotate a shaft over a fixed angle, typically in the range of 0 to 270 degrees, and then actively hold it there. Servomotors are used when a system needs to accurately position a mechanical assembly and hold it in place, even when external forces are trying to force the assembly out of position. “Hobby” servos, costing $10 or less, are standard systems used in many low-end applications, like steering motors for RC cars, control surface actuators for RC aircraft, and open/close or on/off operators for toys. At the other end of the spectrum, industrial servos can be very large, accurate and expensive, and are often used to control assembly line processes.</p>
+<p data-source-line="3">Several views of a hobby are shown below. Hobby servos include a rotating motor, a gearbox, and a closed-loop controller circuit packaged inside a small plastic housing. The gearbox increases torque and decreases rotational speed, and the controller rotates the motor to a fixed angle and holds it there. Servomotor position is set by a single PWM signal with particular characteristics: every 20ms, a 1ms-2ms pulse is sent to the servo to set the rotation angle.
+<br>
+<br></p>
+<figure data-source-line="7"><img src="/img/60abbae3c9491a6ce9725a3980ac358e.svg" alt="Figure 1. Servomotors"><figcaption>Figure 1. Servomotors</figcaption></figure>
+<p data-source-line="9">A 1ms pulse drives the servo fully clockwise (typically 90+ degrees from center), a 2ms pulse drives the servo fully counterclockwise (typically 90+ degrees from center), and a 1.5ms pulse centers the servo. To change the servo position by 1 degree requires a PWM step size of 1ms/180, or about 5.5us. Thus, a PWM circuit that can generate pulses that vary in duration by about 5.5us can rotate the servo by N degrees, where N is the number of 5.5us incremental durations added to the PWM signal. Note that different servos may use slightly different pulse times, and may have slightly different maximum rotation angles.</p>
+<p data-source-line="11">A servo control signals uses a 2ms “pulse window” every 20ms so that multiple servos (up to 10) can be controlled using a single signal and time-division multiplexing.
+<br>
+<br></p>
+<figure data-source-line="15"><img src="/img/57e351ce091e322d21cdb5f6af63c001.svg" alt="Figure 2. Servomotor PWM signal timings"><figcaption>Figure 2. Servomotor PWM signal timings</figcaption></figure>
+<p data-source-line="17">The controller circuit inside the servo measures the pulse width, and then rotates the servo shaft accordingly and holds it there. A shaft encoder measures the shaft rotation angle, and feeds that back to the controller. If an external force tries to rotate the servo shaft from its assigned position, the controller adds current as needed to keep the servo at its assigned location.</p>
+<p data-source-line="19">A block diagram for a simple servo controller is shown below. A 180KHz clock has a period of 5.55us, (adequate to construct a PWM signal that will offer about 1 degree of rotational control), and that clock drives a counter.  One comparator resets the counter every 20ms (a count value of 3600 equals 20ms) and sets the PWM pulse high, and a second comparator drives the pulse low when the input pulse data length is reached.
+<br>
+<br></p>
+<figure data-source-line="23"><img src="/img/b36d89f5333b570bbe60d1346a2fb470.svg" alt="Figure 3. Servomotor controller block diagram"><figcaption>Figure 3. Servomotor controller block diagram</figcaption></figure>
+
+            </div>
+                            <div class="col col-toc">
+                    <nav class="sticky-top sticky" id="doc-toc">
+                    </nav>
+                </div>
+                    </div>
+    </article>
+</div>
+<div class="modal fade" id="docImagePreviewModal" tabindex="-1" role="dialog" aria-labelledby="imagePreview" aria-hidden="true">
+    <div class="modal-dialog modal-lg" role="document" style="max-width: 80vw;">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title"></h5>
+                <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                    <i class="fa fa-times close"></i>
+                </button>
+            </div>
+            <div class="modal-body text-center">
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-primary" data-dismiss="modal">Close</button>
+            </div>
+        </div>
+    </div>
+</div>
+    </main>
+
+<footer class="page-footer">
+    <div class="container-fluid">
+        <ul class="navbar-nav navbar-secondary">
+                </ul>
+        
+        <div class="company-info-blocks">
+        	<div class="block">
+        		<a class="brand" href="/">
+					<img class="logo-img" src="/images/RealDigital-logo-mono-white.svg" alt="RealDigital" />
+				</a>
+        	</div>
+        	
+        	<div class="block">
+        		<h1>Contact Us</h1>
+				<p><a href="mailto:contact@realdigital.org">contact@realdigital.org</a></p>
+				<p>(509) 336 9656</p>
+				<p>Mon - Fri: 9am - 5pm</p>
+			</div>
+			
+			<div class="block">
+				<h1>Our Location</h1>
+				<p>655 SW James Pl</p>
+				<p>Pullman WA 99163</p>
+				<p>USA</p>
+			</div>
+			
+			<div class="block copyright">
+				<h1>Copyright 2026 Real Digital.</h1>
+				<h1>All rights reserved.</h1>
+        	</div>
+        </div>
+    </div>
+</footer>
+
+<!-- additional js -->
+    <script src="/build/runtime.f7282a08.js"></script><script src="/build/177.3680f18f.js"></script><script src="/build/896.9c4445e6.js"></script><script src="/build/249.b3f48f86.js"></script><script src="/build/662.c78b4b33.js"></script><script src="/build/426.c4d4b0a2.js"></script><script src="/build/app.86000509.js"></script>
+</body>
+</html>

@@ -95,111 +95,162 @@ module render(input [9:0] x,y,ax,bx,box_x, input [8:0] ay,by,box_y,
              bitmap[34-ty[4:2]*5-tx[4:2]] : 1'b0;
 
     always @* begin
-        // Purple sunset presentation restored from the earlier playable build.
+        // Purple sunset scene.  READY and the level menu use the compact layout
+        // from the reference screen.  Gameplay adds the tile map separately.
         rgb = y<96 ? 24'h192046 : y<160 ? 24'h353366 :
               y<208 ? 24'h714775 : y<240 ? 24'hb7637c : 24'hff956e;
+
+        // Geometric sun and the layered mountain silhouettes.
         if (sunx<46 && suny<46 && sunx+suny<64 && (y<173 || y[2:0]!=0))
             rgb=24'hffdb96;
         if (y>192+(ridge>>1)) rgb=24'h453867;
         if (y>262+hill) rgb=24'h282852;
         if (y>340+(ridge>>2)) rgb=24'h171c39;
-        if ((x>=78 && x<96 && y>86 && y<448) ||
-            (x>=310 && x<326 && y>112 && y<448) ||
-            (x>=526 && x<542 && y>92 && y<448)) begin
-            rgb=24'h403357;
-            if (x[3:0]==0 || x[3:0]==1) rgb=24'h6b4969;
+
+        // Sparse stars keep the upper sky clean.
+        if ((x==22 || x==68 || x==132 || x==185 || x==276 || x==334 ||
+             x==468 || x==588) && (y==4 || y==34 || y==66 || y==98))
+            rgb=24'hd9d9e8;
+
+        // The reference scene has one patterned divider at the right side.
+        if ((state==0 || state==1 || state==6) && x>=515 && x<544 && y<422) begin
+            rgb=((x[2:0]^y[2:0])<3) ? 24'hd25e68 : 24'h9b435d;
+            if (x==515 || x==543) rgb=24'hef8b78;
         end
-        if (firefly) rgb=24'hffefae;
-        if(!menu && !soon) begin
-        case(tile)
-          1: begin
-              rgb=v<3 ? 24'h56e6eb : 24'h1b214d;
-              if (u==0 || v==31) rgb=24'h12152b;
-              if (x[9:5]==0 || x[9:5]==19) rgb=24'h171c39;
-              if ((x[9:5]!=0 && x[9:5]!=19) &&
-                  (x[6:4]+y[6:4])%11==0 && v<7 && u>7 && u<25) rgb=24'hb782a5;
-          end
-          2: begin
-              if(v<12) rgb=v<3 ? 24'h9ceff0 : v<7 ? 24'h328fb9 :
-                             u[3] ? 24'h273d76:24'h1b214d;
-          end
-          3: begin
-              rgb=v<8 ? 24'h593b29 : 24'hb74624;
-              if(v<5 && (u[2:0]==0 || u[2:0]==7)) rgb=24'hf5a33f;
-              if(v>=8 && ((u+v+anim_frame*3)%13<4)) rgb=24'hffcf55;
-              if(v>=18 && ((u*3+v)%17<3)) rgb=24'hed6330;
-          end
-          5: if(!door) begin
-              rgb=((u<3 || u>28) && v>4) ? 24'h503e32 : 24'h6b553a;
-              if(v[4:2]==u[4:2]) rgb=24'h795f3e;
-              if(v<4) rgb=24'hb19960;
-          end
-          6: begin
-              rgb=door ? 24'h3d5f91 : 24'ha84d63;
-              if(u<3 || u>28 || v<3) rgb=door ? 24'h9beaff : 24'hd77778;
-              if(!door && ((u[2] ^ v[2]) && u>3 && u<28 && v>3 && v<28))
-                  rgb=24'hc25c68;
-              if (door && (u==7 || u==8 || u==23 || u==24) && v>4 && v<29)
-                  rgb=24'h8bdcf4;
-              if (u>=10 && u<=21 && (v==u || v+u==31 || v==u+1 || v+u==32))
-                  rgb=door ? 24'hfff0bd : 24'h9c7c9b;
-          end
-          7: begin
-              rgb=v<5 ? 24'h64553b : 24'h493f32;
-              if(v>=25 && u>=2 && u<30) rgb=door ? 24'hffe19a : 24'he4ad54;
-              if(v>=21 && v<26 && u>=5 && u<27) rgb=door ? 24'hc18ad0 : 24'hbd7b38;
-          end
-          8: begin
-              rgb=v<4 ? 24'h57372b : v<12 ? 24'hc35a2d : 24'h693d2e;
-              if(v==3 || v==10) rgb=24'hffba54;
-              if((u==7 || u==23) && v==7+anim_frame) rgb=24'hffe28a;
-          end
-          9: begin
-              rgb=v<4 ? 24'h30416e : v<12 ? 24'h3d91c1 : 24'h28547b;
-              if(v==3 || v==10) rgb=24'hb9f5ff;
-              if((u==8 || u==24) && v==7+anim_frame) rgb=24'hd0f0ff;
-          end
-          10: begin
-              rgb=(u==15 || v==0 || v==31) ? 24'hffdf8a : 24'had302d;
-              if((u[3] ^ v[3]) && u>4 && u<27 && v>3 && v<28) rgb=24'hf04e43;
-              if(u>7 && u<24 && v>7 && v<24 && ((u+v)%5<2)) rgb=24'hff9a62;
-          end
-          11: begin
-              rgb=(u==15 || v==0 || v==31) ? 24'hb8eaff : 24'h208c9d;
-              if((u[3] ^ v[3]) && u>4 && u<27 && v>3 && v<28) rgb=24'h35c9cf;
-              if(u>7 && u<24 && v>7 && v<24 && ((u+v)%5<2)) rgb=24'hb8eaff;
-          end
-          default: ;
-        endcase
-        if(x>=480 && x<484 && y>=439 && y<448) rgb=24'h8893b8;
-        if(box_visible) rgb=(qx==qy || qx+qy==23) ? 24'hffe09b : 24'h75402e;
-        if(box_ink) rgb=((qx[2:0]==0 || qy[2:0]==0) ? 24'h9c673c : 24'hc98a4b);
-        if(opaque_a && pa) rgb=color_a;
-        if(opaque_b && pb) rgb=color_b;
-        if(y>=20 && y<34 && x>=44 && x<420) begin
-            rgb=(x<48 || x>=416 || y<23 || y>=31) ? 24'h8de8ee :
-                x>=bar_end ? 24'h263d62 : seconds<=10 ? 24'hd85b45 : 24'hf0b6d0;
-        end
-        if(y>=38 && y<54 && x>=244 && x<396)
-            rgb=(x<248 || x>=392 || y<41 || y>=51) ? 24'h927f50 : 24'h5b4a32;
-        if(y>=20 && y<32 && x>=442 && x<454) rgb=door ? 24'h8bdcf4:24'hffcc48;
-        if(state==3 && (y<5 || y>474 || x<5 || x>634)) rgb=24'hff4769;
-        end else begin
-            if(x>=128 && x<512 && y>=80 && y<408) rgb=24'h211d4a;
-            if(x>=144 && x<496 && (y==94 || y==393)) rgb=24'h8c6a9a;
-            if(menu_area && y>=180 && y<316 && y!=224 && y!=225 && y!=272 && y!=273) begin
-                rgb=menu_selected ? 24'h56e6eb : 24'h463a70;
-                if(x<182 || x>=458) rgb=menu_selected ? 24'hfff0c9 : 24'h8c6a9a;
+
+        if (state==0 || state==1 || state==6) begin
+            // Thin cyan header rule.
+            if (x>=50 && x<410 && y>=22 && y<30) rgb=24'h66e9e0;
+
+            // Two floating ledges and their dark undersides.
+            if (x>=256 && x<384 && y>=321 && y<329)
+                rgb=(y<325) ? 24'h66e9e0 : 24'h1d3152;
+            if (x>=416 && x<512 && y>=353 && y<361)
+                rgb=(y<357) ? 24'h66e9e0 : 24'h1d3152;
+
+            // Bottom floor, segmented in the same rhythm as the reference.
+            if (y>=422) begin
+                rgb=(y<426) ? 24'hf1d58c : 24'h25294d;
+                if (y>=454 && ((x[5:0]==0) || (x[5:0]==31))) rgb=24'h4b4c70;
+                if (y>=454 && ((x[5:0]==1) || (x[5:0]==30))) rgb=24'h151a37;
             end
+
+            // Two small triangular floor spikes.
+            if (y>=449 && y<480 &&
+                ((x>=240-((y-449)>>1) && x<=240+((y-449)>>1)) ||
+                 (x>=400-((y-449)>>1) && x<=400+((y-449)>>1)))) begin
+                if (x<240 || (x>=400 && x<400+((y-449)>>1))) rgb=24'hffe2a1;
+                else rgb=24'hef6671;
+            end
+
+            // Tiny red and blue player markers at the lower left.
+            if (x>=48 && x<64 && y>=432 && y<448) begin
+                rgb=(x==48 || x==63 || y==432 || y==447) ? 24'hffe0a0 : 24'hec765f;
+                if (x>=52 && x<60 && y>=436 && y<441) rgb=24'hffb36c;
+            end
+            if (x>=80 && x<96 && y>=432 && y<448) begin
+                rgb=(x==80 || x==95 || y==432 || y==447) ? 24'hdff6ff : 24'h65b9e8;
+                if (x>=84 && x<92 && y>=436 && y<441) rgb=24'h9ceff0;
+            end
+
+            // Two dark control boxes with cream X marks.
+            if (x>=578 && x<608 && y>=418 && y<448) begin
+                rgb=(x==578 || x==607 || y==418 || y==447) ? 24'hc3c9d7 : 24'h303954;
+                if ((x-578)==(y-418) || (x-578)+(y-418)==29) rgb=24'hf4f1e4;
+            end
+            if (x>=610 && x<640 && y>=418 && y<448) begin
+                rgb=(x==610 || x==639 || y==418 || y==447) ? 24'hc3c9d7 : 24'h303954;
+                if ((x-610)==(y-418) || (x-610)+(y-418)==29) rgb=24'hf4f1e4;
+            end
+        end else begin
+            // Playable level tile map and sprites.
+            case(tile)
+              1: begin
+                  rgb=v<3 ? 24'h66e9e0 : 24'h1b214d;
+                  if (u==0 || v==31) rgb=24'h12152b;
+                  if (x[9:5]==0 || x[9:5]==19) rgb=24'h171c39;
+                  if ((x[9:5]!=0 && x[9:5]!=19) &&
+                      (x[6:4]+y[6:4])%11==0 && v<7 && u>7 && u<25) rgb=24'hb782a5;
+              end
+              2: begin
+                  if(v<12) rgb=v<3 ? 24'h9ceff0 : v<7 ? 24'h328fb9 :
+                                 u[3] ? 24'h273d76:24'h1b214d;
+              end
+              3: begin
+                  rgb=v<8 ? 24'h593b29 : 24'hb74624;
+                  if(v<5 && (u[2:0]==0 || u[2:0]==7)) rgb=24'hf5a33f;
+                  if(v>=8 && ((u+v+anim_frame*3)%13<4)) rgb=24'hffcf55;
+                  if(v>=18 && ((u*3+v)%17<3)) rgb=24'hed6330;
+              end
+              5: if(!door) begin
+                  rgb=((u<3 || u>28) && v>4) ? 24'h503e32 : 24'h6b553a;
+                  if(v[4:2]==u[4:2]) rgb=24'h795f3e;
+                  if(v<4) rgb=24'hb19960;
+              end
+              6: begin
+                  rgb=door ? 24'h3d5f91 : 24'ha84d63;
+                  if(u<3 || u>28 || v<3) rgb=door ? 24'h9beaff : 24'hd77778;
+                  if(!door && ((u[2] ^ v[2]) && u>3 && u<28 && v>3 && v<28))
+                      rgb=24'hc25c68;
+                  if (door && (u==7 || u==8 || u==23 || u==24) && v>4 && v<29)
+                      rgb=24'h8bdcf4;
+                  if (u>=10 && u<=21 && (v==u || v+u==31 || v==u+1 || v+u==32))
+                      rgb=door ? 24'hfff0bd : 24'h9c7c9b;
+              end
+              7: begin
+                  rgb=v<5 ? 24'h64553b : 24'h493f32;
+                  if(v>=25 && u>=2 && u<30) rgb=door ? 24'hffe19a : 24'he4ad54;
+                  if(v>=21 && v<26 && u>=5 && u<27) rgb=door ? 24'hc18ad0 : 24'hbd7b38;
+              end
+              8: begin
+                  rgb=v<4 ? 24'h57372b : v<12 ? 24'hc35a2d : 24'h693d2e;
+                  if(v==3 || v==10) rgb=24'hffba54;
+                  if((u==7 || u==23) && v==7+anim_frame) rgb=24'hffe28a;
+              end
+              9: begin
+                  rgb=v<4 ? 24'h30416e : v<12 ? 24'h3d91c1 : 24'h28547b;
+                  if(v==3 || v==10) rgb=24'hb9f5ff;
+                  if((u==8 || u==24) && v==7+anim_frame) rgb=24'hd0f0ff;
+              end
+              10: begin
+                  rgb=(u==15 || v==0 || v==31) ? 24'hffdf8a : 24'had302d;
+                  if((u[3] ^ v[3]) && u>4 && u<27 && v>3 && v<28) rgb=24'hf04e43;
+                  if(u>7 && u<24 && v>7 && v<24 && ((u+v)%5<2)) rgb=24'hff9a62;
+              end
+              11: begin
+                  rgb=(u==15 || v==0 || v==31) ? 24'hb8eaff : 24'h208c9d;
+                  if((u[3] ^ v[3]) && u>4 && u<27 && v>3 && v<28) rgb=24'h35c9cf;
+                  if(u>7 && u<24 && v>7 && v<24 && ((u+v)%5<2)) rgb=24'hb8eaff;
+              end
+              default: ;
+            endcase
+            if(x>=480 && x<484 && y>=439 && y<448) rgb=24'h8893b8;
+            if(box_visible) rgb=(qx==qy || qx+qy==23) ? 24'hffe09b : 24'h75402e;
+            if(box_ink) rgb=((qx[2:0]==0 || qy[2:0]==0) ? 24'h9c673c : 24'hc98a4b);
+            if(opaque_a && pa) rgb=color_a;
+            if(opaque_b && pb) rgb=color_b;
+            if(y>=20 && y<30 && x>=50 && x<410) rgb=24'h66e9e0;
+            if(y>=20 && y<32 && x>=442 && x<454) rgb=door ? 24'h8bdcf4:24'hffcc48;
+            if(state==3 && (y<5 || y>474 || x<5 || x>634)) rgb=24'hff4769;
+        end
+
+        // Opaque center panel keeps the menu readable over the sunset scene.
+        if (menu && x>=128 && x<512 && y>=64 && y<408) begin
+            rgb=24'h211d4a;
+            if (x>=144 && x<496 && (y==94 || y==393)) rgb=24'h8c6a9a;
+        end
+        if (soon && x>=128 && x<512 && y>=160 && y<320) rgb=24'h211d4a;
+
+        // Selection panel is intentionally simple and uses the same palette.
+        if(menu_area && y>=180 && y<316 && y!=224 && y!=225 && y!=272 && y!=273) begin
+            rgb=menu_selected ? 24'h66e9e0 : 24'h463a70;
+            if(x<182 || x>=458) rgb=menu_selected ? 24'hfff0c9 : 24'h8c6a9a;
         end
         if(ink && (menu || soon || state==1 || state>=4))
             rgb=menu_area && menu_selected ? 24'h192046 :
                 state==5 ? 24'hff7182 : state==4 ? 24'h8bdcf4 :
-                prompt ? 24'h56e6eb : 24'hfff0c9;
-        if(bars) case(x/80)
-            0:rgb=24'hffffff; 1:rgb=24'hffff00; 2:rgb=24'h00ffff; 3:rgb=24'h00ff00;
-            4:rgb=24'hff00ff; 5:rgb=24'hff0000; 6:rgb=24'h0000ff; default:rgb=0;
-        endcase
+                prompt ? 24'h66e9e0 : 24'hfff0c9;
         if (x>=640 || y>=480) rgb=0;
     end
 endmodule
+

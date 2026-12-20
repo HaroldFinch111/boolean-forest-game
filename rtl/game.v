@@ -44,10 +44,12 @@ module game #(parameter HZ=25000000, FRAME_CLOCKS=420000)(
         .walking(walk_b),.jumping(jump_b),.falling(fall_b));
     box_phys crate(clk,reset||player_reset,(push_al||push_bl),(push_ar||push_br),
         ax,ay,bx,by,crate_x,crate_y);
-    // Pressure is applied at floor level, never by passing overhead.
-    assign door=(box_x < 480 && box_x+24 > 448 && box_y==424) ||
-                (ax < 480 && ax+16 > 448 && ay==432) ||
-                (bx < 480 && bx+16 > 448 && by==432);
+    // The plate is a real pressure puzzle. A player can stand on it to
+    // demonstrate the mechanism, but only the crate keeps the gate open.
+    // The center of the 24 px crate must overlap the 32 px plate enough to
+    // settle inside the marked stop area. Moving it away closes the gate.
+    wire box_on_button = (box_x >= 432 && box_x <= 456 && box_y==424);
+    assign door=box_on_button;
     assign motion_a=walk_a ? 1 : jump_a ? 2 : fall_a ? 3 : 0;
     assign motion_b=walk_b ? 1 : jump_b ? 2 : fall_b ? 3 : 0;
 

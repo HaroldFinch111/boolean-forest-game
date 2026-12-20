@@ -22,7 +22,7 @@ module render(input [9:0] x,y,ax,bx,box_x, input [8:0] ay,by,box_y,
     wire [7:0] ridge=x[8] ? ~x[7:0]:x[7:0];
     wire [7:0] nearer=x[7:0]+8'd52;
     wire [6:0] hill=nearer[7] ? nearer[6:0]:~nearer[6:0];
-    wire [9:0] sunx=x>552 ? x-552:552-x, suny=y>116 ? y-116:116-y;
+    wire [9:0] sunx=x>395 ? x-395:395-x, suny=y>164 ? y-164:164-y;
     wire [3:0] tooth=u[3] ? ~u[2:0]:u[2:0];
     function [6:0] canopy_line(input [4:0] column);
         case(column)
@@ -95,40 +95,33 @@ module render(input [9:0] x,y,ax,bx,box_x, input [8:0] ay,by,box_y,
              bitmap[34-ty[4:2]*5-tx[4:2]] : 1'b0;
 
     always @* begin
-        // Deep forest canopy, distant trunks and soft emerald lanterns.
-        rgb = y<150 ? (canopy ? 24'h173d36 : 24'h21463d) :
-              y<300 ? 24'h264b3c : y<420 ? 24'h31513d : 24'h3b553e;
-        if (tree_a || tree_b || tree_c) begin
-            rgb=24'h19392f;
-            if(x[3:0]==0 || x[3:0]==1) rgb=24'h244b39;
+        // Purple sunset presentation restored from the earlier playable build.
+        rgb = y<96 ? 24'h192046 : y<160 ? 24'h353366 :
+              y<208 ? 24'h714775 : y<240 ? 24'hb7637c : 24'hff956e;
+        if (sunx<46 && suny<46 && sunx+suny<64 && (y<173 || y[2:0]!=0))
+            rgb=24'hffdb96;
+        if (y>192+(ridge>>1)) rgb=24'h453867;
+        if (y>262+hill) rgb=24'h282852;
+        if (y>340+(ridge>>2)) rgb=24'h171c39;
+        if ((x>=78 && x<96 && y>86 && y<448) ||
+            (x>=310 && x<326 && y>112 && y<448) ||
+            (x>=526 && x<542 && y>92 && y<448)) begin
+            rgb=24'h403357;
+            if (x[3:0]==0 || x[3:0]==1) rgb=24'h6b4969;
         end
-        if ((x>=68 && x<78 && y>=160 && y<168) ||
-            (x>=294 && x<310 && y>=206 && y<214) ||
-            (x>=510 && x<526 && y>=176 && y<184)) rgb=24'h214b38;
-        if(canopy && (x[5:3]==3'b001 || x[6:4]==3'b101))
-            rgb=(y[3] ^ x[4]) ? 24'h28563b : 24'h356344;
-        if(firefly) rgb=24'hd5f4a4;
-        if (sunx<24 && suny<24 && sunx+suny<32 && y<173)
-            rgb=(sunx+suny<16) ? 24'hf7d894 : 24'hd8bd79;
-        // Twisting vines at the room edges give landmarks without obscuring jumps.
-        if((x>=26 && x<58 && y>=104 && y<238 &&
-            ((x[4:1]+y[5:3])%9<2 || y[5:2]==0)) ||
-           (x>=580 && x<612 && y>=120 && y<262 &&
-            ((x[4:1]+y[5:3])%10<2 || y[5:2]==1)))
-            rgb=(y[3:1]==x[4:2]) ? 24'h72a95c : 24'h487b4b;
+        if (firefly) rgb=24'hffefae;
         if(!menu && !soon) begin
         case(tile)
           1: begin
-              rgb=(u==0 || v==0) ? 24'h506c48 :
-                  ((v[4:2]==u[4:2] && v[1:0]==0) ? 24'h344b39 : 24'h42583c);
-              if ((u[4:2]==v[4:2] && u[1:0]==0) || (v[4:0]==15 && u[4:2]!=v[4:2]))
-                  rgb=24'h263d32;
-              if ((x[6:4]+y[6:4])%11==0 && v<7 && u>7 && u<25) rgb=24'h63834b;
+              rgb=v<3 ? 24'h56e6eb : 24'h1b214d;
+              if (u==0 || v==31) rgb=24'h12152b;
+              if (x[9:5]==0 || x[9:5]==19) rgb=24'h171c39;
+              if ((x[9:5]!=0 && x[9:5]!=19) &&
+                  (x[6:4]+y[6:4])%11==0 && v<7 && u>7 && u<25) rgb=24'hb782a5;
           end
           2: begin
-              rgb=v<4 ? 24'h88a967 : v<9 ? 24'h55784a : 24'h3d5840;
-              if(v==3 && u[3:1]!=0) rgb=24'hc0c47a;
-              if((u==0 && v>4) || (v==15 && u>5)) rgb=24'h273f34;
+              if(v<12) rgb=v<3 ? 24'h9ceff0 : v<7 ? 24'h328fb9 :
+                             u[3] ? 24'h273d76:24'h1b214d;
           end
           3: begin
               rgb=v<8 ? 24'h593b29 : 24'hb74624;
@@ -142,17 +135,19 @@ module render(input [9:0] x,y,ax,bx,box_x, input [8:0] ay,by,box_y,
               if(v<4) rgb=24'hb19960;
           end
           6: begin
-              rgb=door ? 24'h1b654a : 24'h314c3a;
-              if(u<3 || u>28 || v<3) rgb=door ? 24'ha9d978 : 24'h738556;
+              rgb=door ? 24'h3d5f91 : 24'ha84d63;
+              if(u<3 || u>28 || v<3) rgb=door ? 24'h9beaff : 24'hd77778;
+              if(!door && ((u[2] ^ v[2]) && u>3 && u<28 && v>3 && v<28))
+                  rgb=24'hc25c68;
               if (door && (u==7 || u==8 || u==23 || u==24) && v>4 && v<29)
-                  rgb=24'h65cba0;
+                  rgb=24'h8bdcf4;
               if (u>=10 && u<=21 && (v==u || v+u==31 || v==u+1 || v+u==32))
-                  rgb=door ? 24'he9f1b0 : 24'h77836a;
+                  rgb=door ? 24'hfff0bd : 24'h9c7c9b;
           end
           7: begin
               rgb=v<5 ? 24'h64553b : 24'h493f32;
-              if(v>=25 && u>=2 && u<30) rgb=door ? 24'ha7d875 : 24'he4ad54;
-              if(v>=21 && v<26 && u>=5 && u<27) rgb=door ? 24'h52875a : 24'hbd7b38;
+              if(v>=25 && u>=2 && u<30) rgb=door ? 24'hffe19a : 24'he4ad54;
+              if(v>=21 && v<26 && u>=5 && u<27) rgb=door ? 24'hc18ad0 : 24'hbd7b38;
           end
           8: begin
               rgb=v<4 ? 24'h57372b : v<12 ? 24'hc35a2d : 24'h693d2e;
@@ -160,9 +155,9 @@ module render(input [9:0] x,y,ax,bx,box_x, input [8:0] ay,by,box_y,
               if((u==7 || u==23) && v==7+anim_frame) rgb=24'hffe28a;
           end
           9: begin
-              rgb=v<4 ? 24'h35594a : v<12 ? 24'h3d9b91 : 24'h28576a;
-              if(v==3 || v==10) rgb=24'h9ce9c8;
-              if((u==8 || u==24) && v==7+anim_frame) rgb=24'hd0f8de;
+              rgb=v<4 ? 24'h30416e : v<12 ? 24'h3d91c1 : 24'h28547b;
+              if(v==3 || v==10) rgb=24'hb9f5ff;
+              if((u==8 || u==24) && v==7+anim_frame) rgb=24'hd0f0ff;
           end
           10: begin
               rgb=(u==15 || v==0 || v==31) ? 24'hffdf8a : 24'had302d;
@@ -170,9 +165,9 @@ module render(input [9:0] x,y,ax,bx,box_x, input [8:0] ay,by,box_y,
               if(u>7 && u<24 && v>7 && v<24 && ((u+v)%5<2)) rgb=24'hff9a62;
           end
           11: begin
-              rgb=(u==15 || v==0 || v==31) ? 24'hb8fff0 : 24'h208c9d;
+              rgb=(u==15 || v==0 || v==31) ? 24'hb8eaff : 24'h208c9d;
               if((u[3] ^ v[3]) && u>4 && u<27 && v>3 && v<28) rgb=24'h35c9cf;
-              if(u>7 && u<24 && v>7 && v<24 && ((u+v)%5<2)) rgb=24'hb8fff0;
+              if(u>7 && u<24 && v>7 && v<24 && ((u+v)%5<2)) rgb=24'hb8eaff;
           end
           default: ;
         endcase
@@ -182,27 +177,25 @@ module render(input [9:0] x,y,ax,bx,box_x, input [8:0] ay,by,box_y,
         if(opaque_a && pa) rgb=color_a;
         if(opaque_b && pb) rgb=color_b;
         if(y>=20 && y<34 && x>=44 && x<420) begin
-            rgb=(x<48 || x>=416 || y<23 || y>=31) ? 24'ha9c77a :
-                x>=bar_end ? 24'h263d32 : seconds<=10 ? 24'hd85b45 : 24'hb8d879;
+            rgb=(x<48 || x>=416 || y<23 || y>=31) ? 24'h8de8ee :
+                x>=bar_end ? 24'h263d62 : seconds<=10 ? 24'hd85b45 : 24'hf0b6d0;
         end
         if(y>=38 && y<54 && x>=244 && x<396)
             rgb=(x<248 || x>=392 || y<41 || y>=51) ? 24'h927f50 : 24'h5b4a32;
-        if(y>=20 && y<32 && x>=442 && x<454) rgb=door ? 24'h75ef98:24'hffcc48;
+        if(y>=20 && y<32 && x>=442 && x<454) rgb=door ? 24'h8bdcf4:24'hffcc48;
         if(state==3 && (y<5 || y>474 || x<5 || x>634)) rgb=24'hff4769;
         end else begin
-            if(x>=128 && x<512 && y>=80 && y<408) rgb=24'h192046;
-            if(x>=144 && x<496 && (y==94 || y==393)) rgb=24'h596080;
+            if(x>=128 && x<512 && y>=80 && y<408) rgb=24'h211d4a;
+            if(x>=144 && x<496 && (y==94 || y==393)) rgb=24'h8c6a9a;
             if(menu_area && y>=180 && y<316 && y!=224 && y!=225 && y!=272 && y!=273) begin
-                rgb=menu_selected ? 24'h79efd1 : 24'h30365a;
-                if(x<182 || x>=458) rgb=menu_selected ? 24'hfff0c9 : 24'h596080;
+                rgb=menu_selected ? 24'h56e6eb : 24'h463a70;
+                if(x<182 || x>=458) rgb=menu_selected ? 24'hfff0c9 : 24'h8c6a9a;
             end
         end
         if(ink && (menu || soon || state==1 || state>=4))
             rgb=menu_area && menu_selected ? 24'h192046 :
-                state==5 ? 24'hff7182 : state==4 ? 24'h7dffb1 :
-                prompt ? 24'h79efd1 : 24'hfff0c9;
-        if(state==2 && tile==0 && !box_visible && !pa && !pb)
-            rgb = (y<150) ? 24'h21463d : y<300 ? 24'h264b3c : y<420 ? 24'h31513d : 24'h3b553e;
+                state==5 ? 24'hff7182 : state==4 ? 24'h8bdcf4 :
+                prompt ? 24'h56e6eb : 24'hfff0c9;
         if(bars) case(x/80)
             0:rgb=24'hffffff; 1:rgb=24'hffff00; 2:rgb=24'h00ffff; 3:rgb=24'h00ff00;
             4:rgb=24'hff00ff; 5:rgb=24'hff0000; 6:rgb=24'h0000ff; default:rgb=0;

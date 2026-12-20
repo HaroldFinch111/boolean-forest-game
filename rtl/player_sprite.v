@@ -91,7 +91,7 @@ module player_sprite(
         if (!opaque) begin
             rgb = 24'h000000;
         end else if (crown) begin
-            rgb = blue_team ? 24'h7be7df : 24'hffb347;
+            rgb = blue_team ? 24'h7be7ff : 24'hffb347;
         end else if (eye) begin
             rgb = 24'h171727;
         end else if (hair) begin
@@ -101,7 +101,7 @@ module player_sprite(
         end else if (boot) begin
             rgb = 24'h20243b;
         end else if (trim) begin
-            rgb = blue_team ? 24'hbaf7e4 : 24'hfff0b4;
+            rgb = blue_team ? 24'hb8eaff : 24'hfff0b4;
         end else if (shirt || arm || body) begin
             rgb = blue_team ? 24'h20a5d6 : 24'he84738;
         end else begin

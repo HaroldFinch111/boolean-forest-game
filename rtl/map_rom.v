@@ -23,6 +23,8 @@ module map_rom (
             // Four staggered terraces form a forgiving, non-linear route.
             if (tile_x==0 || tile_x==19 || tile_y==0)
                 tile = TILE_SOLID;
+            else if (tile_y==14 && (tile_x==7 || tile_x==12))
+                tile = TILE_SPIKE;
             else if (tile_y==14)
                 tile = TILE_SOLID;
             else if (tile_y==2 && tile_x==5)

@@ -21,11 +21,15 @@ module tb_game;
  task check(input bit ok,input string msg); if(!ok) $fatal(1,"%s x=%0d,%0d b=%0d,%0d state=%0d",msg,ax,ay,bx,by,state); endtask
  initial begin
   repeat(4) @(negedge clk); reset=0; px=414; py=186; #1; check(state==0,"menu");
+  capture("menu.hex");
   keys[6]=1; repeat(2) @(negedge clk); keys=0; repeat(2) @(negedge clk);
   keys[9]=1; repeat(2) @(negedge clk); keys=0; repeat(2) @(negedge clk); check(state==1,"level one");
+  capture("ready.hex");
   frame(10'b10); check(state==2 && ax==51,"movement");
   capture("level1.hex"); px=10; py=100; #1; 
   frame(10'b10); frame(10'b10); check(ax>51,"walking");
+  g.a.x=448; g.a.y=432; g.crate.x=352; #1; check(!door,"player cannot latch plate");
+  g.a.x=51; g.a.y=432; #1;
   g.crate.x=456; #1; check(door,"box pressure");
   g.a.x=576; g.a.y=240; g.b.x=592; g.b.y=240; g.a.phase=24; g.b.phase=24; #1; frame(0); check(state==4,"upper terrace win");
   restart=1; repeat(2) @(negedge clk); restart=0; repeat(2) @(negedge clk); check(state==0,"restart menu");

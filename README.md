@@ -1,6 +1,6 @@
 # 并肩通关
 
-使用 WSL Vivado 2025.2.1 打开完整工程 `game/andigan.xpr`，设计顶层为 `boolean_top`。运行和上板步骤见 [DEVELOPMENT.md](DEVELOPMENT.md)，项目计划见 [PROJECT_PLAN.md](PROJECT_PLAN.md)。旧 `vivado/andigan.xpr` 已修复为同一板级顶层和约束，需关闭旧窗口后重新打开才能加载修复。
+使用 WSL Vivado 2025.2.1 打开完整工程 `game/andigan.xpr`，设计顶层为 `boolean_top`。运行和上板步骤见 [DEVELOPMENT.md](DEVELOPMENT.md)，项目计划见 [项目开发日志.md](项目开发日志.md)。旧 `vivado/andigan.xpr` 已修复为同一板级顶层和约束，需关闭旧窗口后重新打开才能加载修复。
 
 基于 Real Digital Boolean（Spartan-7 XC7S50）的纯 FPGA 双人合作闯关游戏。游戏画面经板载 HDMI 输出，PS/2 键盘提供两名玩家的输入。首版聚焦一张关卡和三种合作机制，先做出稳定可玩的版本，再调整手感、显示效果和资源占用。
 
@@ -136,6 +136,7 @@ PS/2 键盘 → ps2_rx → key_map ──────────────┐
 - 逐页说明：`并肩通关 - 逐页文字与版式说明.md`
 - Boolean 官方参考手册：[Real Digital Boolean Board](https://www.realdigital.org/doc/02013cd17602c8af749f00561f88ae21)
 - `sources/boolean实验指导书_V3.pdf` 为项目只读参考文件。
+
 
 
 

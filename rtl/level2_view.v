@@ -1,7 +1,7 @@
 // Pixel art for the temple. Raster and movement share the same solids.
 module temple_view(input [9:0] x,y,ax,input [8:0] ay,input [9:0] bx,input [8:0] by,
     input [1:0] face,ma,mb,input [5:0] anim,input [9:0] box_x,
-    input [8:0] box_y,gold_y,violet_y,input pad1,pad2,running,red_ok,blue_ok,
+    input [8:0] box_y,gold_y,violet_y,input pad1,pad2,lever_up,red_ok,blue_ok,
     input [6:0] gems,seconds,input [2:0] state,output reg [23:0] rgb);
     `include "level2_map.vh"
     wire [9:0] rx=x-ax,ry=y-ay,wx=x-bx,wy=y-by;
@@ -21,9 +21,10 @@ module temple_view(input [9:0] x,y,ax,input [8:0] ay,input [9:0] bx,input [8:0] 
     wire [8:0] plat=left ? gold_y : violet_y;
     wire [9:0] offset_x=left ? x-YL : x-PL;
     wire [9:0] pad_x=y<200 ? x-PAD2 : x-PAD1;
-    wire [9:0] pad_h=y<200 ? HIGH-y : MID-y;
-    wire pressed=y<200 ? pad2 : pad1;
-    wire [9:0] handle=running ? LEVER+6 : LEVER+26;
+    wire pad2_pixel=x>=PAD2 && x<PAD2+PADW && y>=PAD2_Y-8 && y<PAD2_Y+8;
+    wire [9:0] pad_h=pad2_pixel ? PAD2_Y-y : (y<200 ? HIGH-y : MID-y);
+    wire pressed=pad2_pixel ? pad2 : pad1;
+    wire [9:0] handle=lever_up ? LEVER+6 : LEVER+26;
     wire [9:0] depth=LOW-y;
     wire [1:0] pool=liquid(x,y<420 ? LOW : FLOOR,1);
     wire [9:0] pool_y=y<420 ? LOW : FLOOR;
@@ -146,8 +147,8 @@ module temple_view(input [9:0] x,y,ax,input [8:0] ay,input [9:0] bx,input [8:0] 
             if(pad_h==(pressed ? 3 : 8)) rgb=24'hffdc68;
         end
         if(x>=LEVER && x<LEVER+32 && depth>0 && depth<25) begin
-            if(x+(running ? depth>>1 : 0)>=LEVER+14+(running ? 0 : depth>>1) &&
-               x+(running ? depth>>1 : 0)<LEVER+18+(running ? 0 : depth>>1) && depth<=20) rgb=24'he7b447;
+            if(x+(lever_up ? depth>>1 : 0)>=LEVER+14+(lever_up ? 0 : depth>>1) &&
+               x+(lever_up ? depth>>1 : 0)<LEVER+18+(lever_up ? 0 : depth>>1) && depth<=20) rgb=24'he7b447;
             if(depth>=16 && x+4>=handle && x<handle+4) rgb=24'hffdc3c;
             if(depth<6) rgb=depth==5 ? 24'hffdc3c : 24'h795643;
         end

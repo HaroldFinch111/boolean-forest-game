@@ -52,7 +52,7 @@ module temple(input clk, reset, tick, input [5:0] keys, input enter,
     reg [9:0] box_x;
     reg [8:0] box_y, gold_y, violet_y;
     reg [5:0] dwell;
-    reg running, down;
+    reg running, lever_up, lever_fired;
     reg [6:0] gems;
     reg [5:0] anim;
     reg [4:0] freeze;
@@ -64,9 +64,11 @@ module temple(input clk, reset, tick, input [5:0] keys, input enter,
     wire [9:0] ax=x[0], bx=x[1];
     wire [8:0] ay=y[0], by=y[1];
     wire pad1=on_pad(ax,ay,PAD1,MID) || on_pad(bx,by,PAD1,MID);
-    wire pad2=on_pad(ax,ay,PAD2,HIGH) || on_pad(bx,by,PAD2,HIGH) ||
-              (box_y+SIDE==HIGH && box_x<PAD2+PADW && box_x+SIDE>PAD2);
+    wire pad2=on_pad(ax,ay,PAD2,PAD2_Y) || on_pad(bx,by,PAD2,PAD2_Y) ||
+              (box_y+SIDE==PAD2_Y && box_x<PAD2+PADW && box_x+SIDE>PAD2);
     wire lever=on_pad(ax,ay,LEVER,LOW) || on_pad(bx,by,LEVER,LOW);
+    wire lever_horizontal=keys[1] || keys[0] || keys[4] || keys[3];
+    wire lever_idle=lever && !lever_horizontal;
     wire red_ok=at_door(ax,ay,RED_DOOR), blue_ok=at_door(bx,by,BLUE_DOOR);
 
     // Check an entire moving stack and the destination of the platform.
@@ -74,13 +76,13 @@ module temple(input clk, reset, tick, input [5:0] keys, input enter,
     wire purple=phase==2;
     wire [9:0] left=purple ? PL : YL, right=purple ? PR : YR;
     wire [8:0] ly=purple ? violet_y : gold_y;
-    wire descending=purple ? !(pad1 || pad2) : down;
+    wire descending=purple ? !(pad1 || pad2) : !lever_up;
     wire [8:0] to_y=descending ? ly+1'b1 : ly-1'b1;
     wire move=purple ? (descending ? ly<MID : ly>HIGH) :
-                       running && dwell==0 && (down ? ly<LOW : ly>MID);
+                       dwell==0 && (lever_up ? ly>MID : ly<LOW);
     wire aligned=ax<bx+16 && bx<ax+16;
-    wire ride0=ax<right && ax+16>left && ay+16==ly;
-    wire ride1=bx<right && bx+16>left && by+16==ly;
+    wire ride0=ax<right && ax+16>left && ay+16>=ly-1 && ay+16<=ly+1;
+    wire ride1=bx<right && bx+16>left && by+16>=ly-1 && by+16<=ly+1;
     wire carry0=ride0 || (ride1 && aligned && ay+16==by);
     wire carry1=ride1 || (ride0 && aligned && by+16==ay);
     wire [8:0] na=carry0 ? (descending ? ay+1'b1 : ay-1'b1) : ay;
@@ -105,15 +107,26 @@ module temple(input clk, reset, tick, input [5:0] keys, input enter,
     wire wall=rock(nx,ny,16,16) ||
               rect(nx,ny,16,16,YL,gold_y,YR,gold_y+LH) ||
               rect(nx,ny,16,16,PL,violet_y,PR,violet_y+LH);
+    wire crate_overlap=rect(xx,yy,16,16,box_x,box_y,box_x+SIDE,box_y+SIDE);
+    wire escape_left=box_x>=16 && !rock(box_x-16,yy,16,16) &&
+                     !rect(box_x-16,yy,16,16,ox,oy,ox+16,oy+16);
+    wire escape_right=box_x+SIDE<=624-16 && !rock(box_x+SIDE,yy,16,16) &&
+                      !rect(box_x+SIDE,yy,16,16,ox,oy,ox+16,oy+16);
     // If a teammate waited on a spawn, allow separation until disjoint.
     wire body=rect(nx,ny,16,16,ox,oy,ox+16,oy+16) &&
               !rect(xx,yy,16,16,ox,oy,ox+16,oy+16);
     wire crate=rect(nx,ny,16,16,box_x,box_y,box_x+SIDE,box_y+SIDE);
-    wire supported=wall || crate || (body && oy==yy+16 && grounded[!id] && vy[!id]==0);
+    wire platform_floor=(ny+16==gold_y && nx<YR && nx+16>YL) ||
+                        (ny+16==violet_y && nx<PR && nx+16>PL);
+    wire supported=wall || crate || platform_floor ||
+                   (body && oy==yy+16 && grounded[!id] && vy[!id]==0);
     wire launch=(supported || grace[id]!=0) && (action[2] || buffer_count[id]!=0);
     wire signed [15:0] prior=vy[id];
-    wire signed [15:0] speed=launch ? -16'sd2048 :
-                          prior>=1946 ? 16'sd2048 : prior+16'sd102;
+    // Level-two horizontal travel uses the reduced two-pixel step. A gentler
+    // descent keeps the shorter jump controllable across the pools.
+    wire signed [15:0] speed=launch ? -16'sd1792 :
+                          prior>=1946 ? 16'sd2048 :
+                          prior + (prior[15] ? 16'sd102 : 16'sd8);
     wire signed [15:0] travel=speed+$signed({8'b0,frac[id]});
     wire [9:0] push_x=action[1] ? box_x+1'b1 : box_x-1'b1;
     // End stops leave a walkable approach on both sides. A falling
@@ -121,11 +134,15 @@ module temple(input clk, reset, tick, input [5:0] keys, input enter,
     wire falling_box=phase==3 || phase==4;
     wire [9:0] cx=falling_box ? box_x : push_x;
     wire [8:0] cy=falling_box ? box_y+1'b1 : box_y;
-    wire box_clear=cx>=STOP_L && cx<=STOP_R && !rock(cx,cy,SIDE,SIDE) &&
+    wire box_clear=cx>=STOP_L && cx<=STOP_R && !crate_rock(cx,cy,SIDE,SIDE) &&
               !rect(cx,cy,SIDE,SIDE,ax,ay,ax+16,ay+16) &&
               !rect(cx,cy,SIDE,SIDE,bx,by,bx+16,by+16);
+    wire push_clear=push_x>=STOP_L && push_x<=STOP_R && !crate_rock(push_x,box_y,SIDE,SIDE) &&
+              !rect(push_x,box_y,SIDE,SIDE,nx,ny,nx+16,ny+16) &&
+              !rect(push_x,box_y,SIDE,SIDE,id ? ox : ax,id ? oy : ay,
+                    (id ? ox : ax)+16,(id ? oy : ay)+16);
     wire lost_box=box_x<STOP_L || box_x>STOP_R || box_y<106 ||
-                  box_y>HIGH-SIDE || liquid(box_x,box_y+SIDE,SIDE)!=DRY;
+                  box_y>FLOOR-SIDE || liquid(box_x,box_y+SIDE,SIDE)!=DRY;
     wire home_free=!rect(STONE_X,STONE_Y,SIDE,SIDE,ax,ay,ax+16,ay+16) &&
                    !rect(STONE_X,STONE_Y,SIDE,SIDE,bx,by,bx+16,by+16);
     // The two actors use one contact rule, parameterized by affinity.
@@ -146,7 +163,7 @@ module temple(input clk, reset, tick, input [5:0] keys, input enter,
             for(i=0;i<2;i=i+1) begin
                 vy[i]<=0; frac[i]<=0; buffer_count[i]<=0; grace[i]<=0; act[i]<=0;
             end
-            gold_y<=LOW; violet_y<=MID; running<=0; down<=0; dwell<=0;
+            gold_y<=LOW; violet_y<=MID; running<=0; lever_up<=0; lever_fired<=0; dwell<=0;
             box_x<=STONE_X; box_y<=STONE_Y;
             state<=READY; pending<=0; prev<=0; pause_request<=0;
             gems<=0; freeze<=0; anim<=0; elapsed<=0; seconds<=90;
@@ -182,7 +199,6 @@ module temple(input clk, reset, tick, input [5:0] keys, input enter,
                         if(purple) violet_y<=to_y;
                         else begin
                             gold_y<=to_y;
-                            if(to_y==MID || to_y==LOW) begin down<=!down; dwell<=40; end
                         end
                     end
                 end else if(falling_box) begin
@@ -192,20 +208,26 @@ module temple(input clk, reset, tick, input [5:0] keys, input enter,
                 end else if(phase<=28) begin
                     if(setup_actor) begin
                         if(action[1]^action[0]) face[id]<=action[1];
-                        dx<=(action[1]^action[0]) ? 3 : 0;
+                        dx<=(action[1]^action[0]) ? 2 : 0;
                         buffer_count[id]<=launch ? 0 : action[2] ? 6 :
                                         buffer_count[id]!=0 ? buffer_count[id]-1'b1 : 0;
                         grace[id]<=launch ? 0 : supported ? 4 :
                                    grace[id]!=0 ? grace[id]-1'b1 : 0;
                         grounded[id]<=supported && !launch;
-                        if(supported && !launch && prior>=0) begin
+                        if(crate_overlap && escape_left) begin
+                            x[id]<=box_x-16;
+                            vy[id]<=0; frac[id]<=0; dy<=0;
+                        end else if(crate_overlap && escape_right) begin
+                            x[id]<=box_x+SIDE;
+                            vy[id]<=0; frac[id]<=0; dy<=0;
+                        end else if(supported && !launch && prior>=0) begin
                             vy[id]<=0; frac[id]<=0; dy<=0;
                         end else begin
                             vy[id]<=speed; frac[id]<=travel[7:0]; dy<=travel[13:8];
                         end
                     end else if(horizontal && dx!=0) begin
                         dx<=dx-1'b1;
-                        if(!wall && !body && (!crate || box_clear)) begin
+                        if(!wall && !body && (!crate || push_clear)) begin
                             x[id]<=nx;
                             if(crate) box_x<=push_x;
                         end
@@ -219,7 +241,13 @@ module temple(input clk, reset, tick, input [5:0] keys, input enter,
                     end
                 end else begin
                     phase<=0;
-                    if(lever) running<=1;
+                    if(!lever) lever_fired<=0;
+                    if(state==PLAY && lever_idle && !lever_fired) begin
+                        running<=~running;
+                        lever_up<=~lever_up;
+                        lever_fired<=1;
+                        dwell<=40;
+                    end
                     for(i=0;i<7;i=i+1)
                         if(rect(i<3 ? ax : bx,i<3 ? ay : by,16,16,
                             gem_x(i)-8,gem_y(i)-8,gem_x(i)+8,gem_y(i)+8)) gems[i]<=1;
@@ -238,5 +266,5 @@ module temple(input clk, reset, tick, input [5:0] keys, input enter,
     wire [1:0] ma=grounded[0] ? {1'b0,act[0][0]^act[0][1]} : vy[0][15] ? 2 : 3;
     wire [1:0] mb=grounded[1] ? {1'b0,act[1][0]^act[1][1]} : vy[1][15] ? 2 : 3;
     temple_view view(px,py,ax,ay,bx,by,face,ma,mb,anim,box_x,box_y,gold_y,violet_y,
-                     pad1,pad2,running,red_ok,blue_ok,gems,seconds,state,rgb);
+                     pad1,pad2,lever_up,red_ok,blue_ok,gems,seconds,state,rgb);
 endmodule

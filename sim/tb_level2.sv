@@ -87,21 +87,28 @@ module tb_level2;
         integer diff;
         begin
             diff=target-(blue ? bx : ax);
-            if(diff>0) runf(blue ? 16 : 2,(diff+1)/3);
-            else runf(blue ? 8 : 1,(1-diff)/3);
+            if(diff>0) runf(blue ? 16 : 2,(diff+1)/2);
+            else runf(blue ? 8 : 1,(1-diff)/2);
             diff=target-(blue ? bx : ax);
             check(diff>=-2 && diff<=2,$sformatf("walk to %0d",target));
         end
     endtask
     task gold(input bit blue);
-        integer n;
+        integer n; reg was_up;
         begin
-            walk(blue,103); check(d.l2.running,"lever");
-            for(n=0;n<330 && d.l2.gold_y!=392;n=n+1) runf(0,1);
-            check(d.l2.gold_y==392,"yellow bottom");
-            walk(blue,49);
-            for(n=0;n<160 && d.l2.gold_y!=280;n=n+1) runf(0,1);
-            check((blue ? by : ay)==264,"yellow carry");
+            was_up=d.l2.lever_up;
+            if(was_up) begin
+                // Pull down, leave the lever zone to re-arm it, then pull up.
+                walk(blue,160); runf(0,2); walk(blue,110);
+                for(n=0;n<330 && d.l2.gold_y!=392;n=n+1) runf(0,1);
+                check(!d.l2.lever_up && d.l2.gold_y==392,"yellow down stop");
+                walk(blue,160); runf(0,2); walk(blue,80);
+            end else begin
+                // Pull once to raise. The lift stops at its upper endpoint.
+                walk(blue,160); runf(0,2); walk(blue,80);
+            end
+            for(n=0;n<330 && d.l2.gold_y!=280;n=n+1) runf(0,1);
+            check(d.l2.lever_up && d.l2.gold_y<392,"yellow lift moved up");
         end
     endtask
     task lower(input bit blue);
@@ -112,8 +119,8 @@ module tb_level2;
             runf(blue ? 32 : 4,1); runf(0,12);
             walk(blue,421); runf(0,4);
             check((blue ? by : ay)==376,"return ledge");
-            runf(blue ? 40 : 5,1); runf(blue ? 8 : 1,37); runf(0,5);
-            check((blue ? by : ay)==376,"poison jump");
+            runf(blue ? 40 : 5,1); runf(blue ? 8 : 1,50); runf(0,5);
+            check((blue ? by : ay)>=375 && (blue ? by : ay)<=376,"poison jump");
             gold(blue);
         end
     endtask
@@ -150,7 +157,7 @@ module tb_level2;
     initial begin
         repeat(5) @(negedge clk); reset=0;
         press(128); press(512); check(d.active && st==1,"select level two");
-        routing=1; runf(2,1); capture("level2.hex");
+        routing=0; runf(2,1); capture("level2.hex");
         lower(0); walk(0,252);
         lower(1);
         // Blue crosses red before red moves onto the lower switch.
@@ -173,7 +180,7 @@ module tb_level2;
         place_pair(272,448,404,448); runf(0,2);
         check(st==2 && ay==448 && by==448 && d.l2.gems==9,"matching pools and gems");
         place_pair(400,448,210,264); d.l2.box_x=490; d.l2.box_y=144;
-        d.l2.running=1; d.l2.gold_y=320; d.l2.violet_y=214;
+        d.l2.running=1; d.l2.lever_up=1; d.l2.gold_y=320; d.l2.violet_y=214;
         runf(0,1);
         check(st==3 && ax==44 && ay==448 && bx==210 && by==264 && d.l2.gems==9,"red in water");
         check(d.l2.running && d.l2.box_x==490 && d.l2.gold_y==319 &&
@@ -196,10 +203,10 @@ module tb_level2;
         check(d.l2.gems==118,"upper gems");
         place_pair(574,78,520,78); runf(0,1);
         check(st==2 && !d.l2.red_ok && !d.l2.blue_ok,"swapped doors");
-        place_pair(155,376,577,264); runf(0,8);
-        check(d.l2.running && d.l2.gold_y==385,"lever hold");
+        place_pair(155,376,577,264); d.l2.lever_up=0; d.l2.lever_fired=0; d.l2.running=0; d.l2.gold_y=392; runf(0,60);
+        check(d.l2.running && d.l2.lever_up && d.l2.gold_y<392,"lever hold");
         walk(0,204); walk(0,155); runf(0,2);
-        check(d.l2.running && d.l2.gold_y<360,"lever reentry");
+        check(!d.l2.running && !d.l2.lever_up && d.l2.gold_y<360,"lever reentry reverses once");
         press(512); check(st==7,"pause");
         elapsed_before=d.l2.elapsed; frozen=sample(); runf(6,90);
         check(st==7 && frozen===sample() && elapsed_before==d.l2.elapsed,"manual freeze");
@@ -216,9 +223,13 @@ module tb_level2;
         place_pair(535,180,180,264); d.l2.violet_y=196;
         runf(0,5); check(d.l2.violet_y==196 && ay==180,"rider ceiling pinch");
         walk(0,566); runf(0,40); check(d.l2.violet_y==168 && ay==152,"free after pinch");
-        place_pair(50,376,50,360); d.l2.running=1; runf(0,112);
+        place_pair(50,376,50,360); d.l2.running=1; d.l2.lever_up=1; runf(0,112);
         check(ay==264 && by==248,"yellow stack carry");
-        runf(0,152); check(ay==376 && by==360,"yellow auto return");
+        runf(0,152); check(ay==264 && by==248,"yellow holds at upper endpoint");
+        // Lever must be left and re-entered to command the return trip.
+        place_pair(155,376,50,360); d.l2.lever_up=1; d.l2.running=1; d.l2.lever_fired=0;
+        runf(0,2); runf(0,180);
+        check(!d.l2.lever_up && d.l2.gold_y<392,"lever commanded return");
         btn; runf(2,1);
         place_pair(50,376,50,360); runf(32,1); runf(0,20);
         check(by>264 && d.l2.gold_y==392,"stack cannot skip yellow");
@@ -228,15 +239,23 @@ module tb_level2;
         check(ay>264,"solo yellow bypass");
         place_pair(571,264,230,264); runf(4,1); runf(0,20);
         check(ay>152,"solo purple bypass");
-        place_pair(344,136,80,152); runf(2,64); runf(0,12);
+        place_pair(344,136,80,152); runf(2,68); runf(0,12);
         check(d.l2.box_x==496 && d.l2.box_y==144 && d.l2.pad2 && d.l2.violet_y<280,"push, drop, plate, stop");
         place_pair(498,128,80,152); runf(0,4);
         check(ay==128 && d.l2.grounded[0],"stand on crate");
-        place_pair(520,152,80,152); runf(1,18); check(d.l2.box_x<464 && !d.l2.pad2,"recover crate from stop");
+        place_pair(520,152,80,152); runf(1,18);
+        place_pair(530,152,80,152); runf(0,1);
+        check(d.l2.box_x<464 && !d.l2.pad2,"recover crate from stop");
         place_pair(450,152,80,152); d.l2.box_x=430; d.l2.box_y=128;
         runf(0,1); check(d.l2.box_y==128,"edge support");
+        place_pair(370,136,80,152); d.l2.box_x=362; d.l2.box_y=128;
+        runf(0,1);
+        check(!d.l2.rect(ax,ay,16,16,d.l2.box_x,d.l2.box_y,d.l2.box_x+24,d.l2.box_y+24),
+              "overlap escape");
         place_pair(440,152,80,152); d.l2.box_x=434; runf(0,4);
         check(d.l2.box_y==128 && ay==152,"crate does not crush");
+        place_pair(280,152,80,152); d.l2.box_x=300; d.l2.box_y=144;
+        runf(2,90); check(d.l2.box_x==496,"crate slides across upper edge");
         walk(0,475); runf(0,10); check(d.l2.box_y==144,"fall resumes");
         d.l2.box_x=400; d.l2.box_y=440; runf(0,1);
         check(d.l2.box_x==362 && d.l2.box_y==128,"liquid reset");

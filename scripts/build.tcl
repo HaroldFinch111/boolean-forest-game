@@ -1,5 +1,10 @@
 # Run with WSL Vivado 2025.2.1 from scripts/vivado.sh.
 set root [file normalize [file join [file dirname [info script]] ..]]
+# Detect edits during a build so the delivered bitstream matches the source.
+set checked_sources [concat [glob [file join $root rtl *.v]] \
+    [glob [file join $root constraints *.xdc]] \
+    [glob [file join $root ip hdmi_tx_1.0 hdl *.v]]]
+set initial_source_hashes [exec sha256sum {*}$checked_sources]
 set_param general.maxThreads 2
 if {[llength [get_projects -quiet]]} {close_project}
 open_project [file join $root game andigan.xpr]
@@ -44,6 +49,14 @@ foreach delay_type {max min} {
 }
 set bit [file join $root game andigan.runs impl_1 boolean_top.bit]
 if {![file exists $bit] || [file size $bit] == 0} {error "No bitstream produced"}
+if {[exec sha256sum {*}$checked_sources] ne $initial_source_hashes} {
+    error {Sources changed during build. Rebuild the current source before delivery.}
+}
+set hash_file [open [file join $out build_sources.sha256] w]
+puts $hash_file [string map [list "$root/" ""] $initial_source_hashes]
+close $hash_file
 file copy -force $bit [file join $out boolean_top.bit]
 puts "BITSTREAM_FIX_PASS [version -short] [file size $bit] bytes"
 close_project
+
+source [file join $root scripts register_simsets.tcl]

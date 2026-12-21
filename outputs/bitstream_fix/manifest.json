@@ -1,95 +1,153 @@
-{
-  "generated": "2026-12-20T15:58:40.4216143+08:00",
-  "tool": "WSL Ubuntu Vivado 2025.2.1",
-  "part": "xc7s50csga324-1",
-  "top": "boolean_top",
-  "bitstream": {
-    "path": "outputs/bitstream_fix/boolean_top.bit",
-    "bytes": 2192137,
-    "sha256": "0B74C99140D3D8B62FA160E972637D64DE4DACECBFFD6395536827ED47CEA23D"
-  },
-  "timing": {
-    "wns_ns": 20.296,
-    "whs_ns": 0.09,
-    "tns_ns": 0.0,
-    "ths_ns": 0.0,
-    "wpws_ns": 3.0,
-    "external_outputs_without_delay": 13
-  },
-  "drc_violations": 0,
-  "methodology_violations": 0,
-  "utilization": {
-    "lut": 2267,
-    "registers": 462,
-    "bram": 0,
-    "dsp": 0,
-    "mmcm": 1
-  },
-  "xsim_rerun": true,
-  "xsim": {
-    "result": "TEST_PASS",
-    "route": "LEVEL1_ROUTE_PASS",
-    "finish": "312320 ns",
-    "log": "outputs/game/sim_1.simulate.log",
-    "sha256": "1D42FDD1C2F69D5571E12E9B9C2874FB69B58FBD8AE34FCCF10537FC7DB2F0E0"
-  },
-  "board_programmed": false,
-  "sources": [
-    {
-      "path": "rtl/boolean_top.v",
-      "sha256": "34BA472C2D54EFC9646C0E393336A554D585FC601AB6BDB766B8D10F3834214A"
-    },
-    {
-      "path": "rtl/controls.v",
-      "sha256": "D6ED1CD5EB41038E7A2FC34FAE4A0C2C8BA72A9A3767B9C24D7F39496306C131"
-    },
-    {
-      "path": "rtl/video_timing.v",
-      "sha256": "BAF444944361C040107F5F6476553CAAB13520EA95DE8F15DCFC21B0A2388EDF"
-    },
-    {
-      "path": "rtl/game.v",
-      "sha256": "D8BD50AAD6FDA6B78C16432A205BED614CB198B083D4BBFBC5AE0629137E0C40"
-    },
-    {
-      "path": "rtl/player_phys.v",
-      "sha256": "92EF2310026E72ED47B82E1AB361CFD6FDD7AE5749EBFBFBA43F0D275900738A"
-    },
-    {
-      "path": "rtl/map_rom.v",
-      "sha256": "BECDBD4FF43FCED47873AF5BC7A48B08E5BA237AB40068D23F74E0973737B80A"
-    },
-    {
-      "path": "rtl/render.v",
-      "sha256": "9C616C2E9014CAAD2AC9CF87149EA287A16B9FA50ABB1E502BD6554D873AAAE4"
-    },
-    {
-      "path": "rtl/player_sprite.v",
-      "sha256": "768622DB29E696A30EB982375E929B0B696EDE4C1D5799B9C047BF74EB05EF14"
-    },
-    {
-      "path": "sim/tb_game.sv",
-      "sha256": "6D84887622BDB91129798DA749EA71D4F6FD7478CF7D3731D8500D96A6C7C4CC"
-    },
-    {
-      "path": "constraints/boolean.xdc",
-      "sha256": "98E9482C705D1378055F5A6ABE9E05EA3A9C9C479BE0749F2EE869FC8B6E900E"
-    },
-    {
-      "path": "ip/hdmi_tx_1.0/hdl/encode.v",
-      "sha256": "652FBC55A8BB20C82B705C60F6E4E991BA150060EDBD076918121B2B1D2FE6C5"
-    },
-    {
-      "path": "ip/hdmi_tx_1.0/hdl/hdmi_tx_v1_0.v",
-      "sha256": "09A59DD810743FA062B1D627076C05F5E33B1F89449B15658D66081E9B0BE4A5"
-    },
-    {
-      "path": "ip/hdmi_tx_1.0/hdl/serdes_10_to_1.v",
-      "sha256": "13BBBE33A94BD1E8F350E9B0FEE8E515AD91FB78DB7982249E46C98820585BEE"
-    },
-    {
-      "path": "ip/hdmi_tx_1.0/hdl/srldelay.v",
-      "sha256": "13F673785E6CC288DBEA4BFC2EDF7F786235BA94E8105F1671E0447EDF9CC660"
-    }
-  ]
+﻿{
+    "generated":  "2026-12-21T13:49:16.4029586+08:00",
+    "tool":  "WSL Ubuntu Vivado 2025.2.1",
+    "part":  "xc7s50csga324-1",
+    "top":  "boolean_top",
+    "bitstream":  {
+                      "path":  "outputs/bitstream_fix/boolean_top.bit",
+                      "bytes":  2192137,
+                      "sha256":  "2735A22EB2B12462BFAF48A64D8B4B0DD615854FB08DE713D716A02E4D579071"
+                  },
+    "timing":  {
+                   "wns_ns":  7.984,
+                   "whs_ns":  0.114,
+                   "tns_ns":  0,
+                   "ths_ns":  0,
+                   "wpws_ns":  3,
+                   "external_outputs_without_delay":  13
+               },
+    "drc_violations":  0,
+    "methodology_violations":  0,
+    "utilization":  {
+                        "lut":  5618,
+                        "registers":  633,
+                        "bram":  0,
+                        "dsp":  0,
+                        "mmcm":  1
+                    },
+    "xsim_rerun":  true,
+    "xsim":  {
+                 "result":  "TEST_PASS",
+                 "route":  "LEVEL1_ROUTE_PASS",
+                 "keyboard_route":  "LEVEL1_KEYBOARD_ROUTE_PASS",
+                 "level3":  "LEVEL3_ROUTE_PASS",
+                 "level3_keyboard_route":  "LEVEL3_KEYBOARD_ROUTE_PASS",
+                 "finish":  "3911120 ns",
+                 "log":  "outputs/game/sim_1.simulate.log",
+                 "sha256":  "0910940CD1159ADFA6D4779C2D008B9DAFFA6C2B2324BB149D10AF062D579AB0"
+             },
+    "resize_regression":  {
+                              "result":  "RESIZE_REGRESSION_PASS",
+                              "random_frames":  3000,
+                              "seed":  "31ac57e9",
+                              "log":  "outputs/game/resize.simulate.log",
+                              "sha256":  "C7094F9120D03CB59B1247FCBA60144646605B86972D19E5F705D32C35F4B9DE"
+                          },
+    "visual_regression":  {
+                              "result":  "VISUAL_REGRESSION_PASS",
+                              "log":  "outputs/game/visual.simulate.log",
+                              "sha256":  "DF67D79382B7B7C5D04916820A60CB668109D58CC2FC5CEABECB7011503DF450"
+                          },
+    "controls_regression":  {
+                                "result":  "CONTROLS_REGRESSION_PASS",
+                                "log":  "outputs/game/controls.simulate.log",
+                                "sha256":  "C8528A659CD91F1FE1622C9B225908CE54F87497032D031D2B4E98E8D7212F72"
+                            },
+    "feel_regression":  {
+                            "result":  "FEEL_REGRESSION_PASS",
+                            "log":  "outputs/game/feel.simulate.log",
+                            "sha256":  "E52CE27BB0249F3A58B3B3C51E921982424021A35F4B46F3FA9972C2FB5A1009"
+                        },
+    "gameplay":  {
+                     "resize_frames":  24,
+                     "size_step_pixels":  2,
+                     "size_step_interval_frames":  3,
+                     "jump_buffer_frames":  6,
+                     "coyote_frames":  4,
+                     "blue_keys":  "Left/Right/Up",
+                     "level3_exit":  "red and blue doors"
+                 },
+    "board_programmed":  false,
+    "sources":  [
+                    {
+                        "path":  "rtl/boolean_top.v",
+                        "sha256":  "2578F9D693A4BB58F727656A7B82F3DDC26E81FD4F7F794E4059DB8A066778F3"
+                    },
+                    {
+                        "path":  "rtl/controls.v",
+                        "sha256":  "63CE504B367B9E57D4FF8A3CAE87A5F1DCABBF9C08061237662873570C4C2D35"
+                    },
+                    {
+                        "path":  "rtl/video_timing.v",
+                        "sha256":  "BAF444944361C040107F5F6476553CAAB13520EA95DE8F15DCFC21B0A2388EDF"
+                    },
+                    {
+                        "path":  "rtl/game.v",
+                        "sha256":  "3EF9FDB9CBD6E99AC05C2FB86BF8F946EF2435C72ADEAC4FE070AF463D746CEC"
+                    },
+                    {
+                        "path":  "rtl/player_phys.v",
+                        "sha256":  "88CA3E9A5F5C5D66BF86E94B96B06A25684BDFF446984640B91DD957E4B19DD8"
+                    },
+                    {
+                        "path":  "rtl/map_rom.v",
+                        "sha256":  "52F9D48502519C647E148D40FC63683329407DC1E7BED17F9471B72436EBCDF9"
+                    },
+                    {
+                        "path":  "rtl/render.v",
+                        "sha256":  "934B668E920DBBCF255E57C0AC0761B56F6AEDC4D6C5FB11D63A6C993E05C73B"
+                    },
+                    {
+                        "path":  "rtl/player_sprite.v",
+                        "sha256":  "F8BD6A8BEEC78598B5C32F72E6317F6E6BDC6121962CBA82A7CAE32BD6CC6A66"
+                    },
+                    {
+                        "path":  "rtl/static_level_top.v",
+                        "sha256":  "3362EB29ABEBE5440B28AC093FF70A68814ED9C928EE98F2A4A0169F7AFB0796"
+                    },
+                    {
+                        "path":  "rtl/render_static.v",
+                        "sha256":  "8CB6331630181FAE912C739E4A404877536905EF673BE99164AE9A6F2F8488A5"
+                    },
+                    {
+                        "path":  "sim/tb_game.sv",
+                        "sha256":  "AA157818DF5E34C15367118952223528E0EE1F96AACF52667A307D9EA24A72F2"
+                    },
+                    {
+                        "path":  "sim/tb_resize.sv",
+                        "sha256":  "5EF645D5521DC5283CF734233C42160C3685C6465883E355B0428A4AB1D9480B"
+                    },
+                    {
+                        "path":  "sim/tb_visual.sv",
+                        "sha256":  "56F62B00149FBBBD60B56E30C1A36B208162F31D6E5633788EED1EE420C31503"
+                    },
+                    {
+                        "path":  "sim/tb_controls.sv",
+                        "sha256":  "D793EC654593A5ED76EC8A7BC4E8E7F68D9CFFB1537EF98C87553825D0A2C3D9"
+                    },
+                    {
+                        "path":  "sim/tb_feel.sv",
+                        "sha256":  "39D3C70B66FCEDE5ADB9FFE286B52FF765275E84A434DD395816FDFD510A104D"
+                    },
+                    {
+                        "path":  "constraints/boolean.xdc",
+                        "sha256":  "98E9482C705D1378055F5A6ABE9E05EA3A9C9C479BE0749F2EE869FC8B6E900E"
+                    },
+                    {
+                        "path":  "ip/hdmi_tx_1.0/hdl/encode.v",
+                        "sha256":  "652FBC55A8BB20C82B705C60F6E4E991BA150060EDBD076918121B2B1D2FE6C5"
+                    },
+                    {
+                        "path":  "ip/hdmi_tx_1.0/hdl/hdmi_tx_v1_0.v",
+                        "sha256":  "09A59DD810743FA062B1D627076C05F5E33B1F89449B15658D66081E9B0BE4A5"
+                    },
+                    {
+                        "path":  "ip/hdmi_tx_1.0/hdl/serdes_10_to_1.v",
+                        "sha256":  "13BBBE33A94BD1E8F350E9B0FEE8E515AD91FB78DB7982249E46C98820585BEE"
+                    },
+                    {
+                        "path":  "ip/hdmi_tx_1.0/hdl/srldelay.v",
+                        "sha256":  "13F673785E6CC288DBEA4BFC2EDF7F786235BA94E8105F1671E0447EDF9CC660"
+                    }
+                ]
 }

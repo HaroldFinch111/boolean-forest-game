@@ -29,13 +29,17 @@ module boolean_top(
     wire [6:0] seconds;
     wire [1:0] selected,motion_a,motion_b;
     wire anim_frame,face_a,face_b;
+    wire [1:0] level_id;
+    wire [4:0] size_a,size_b; wire lift_moving,lift_up;
+    wire [8:0] lift_y;
     video_timing timing(pixel,!startup[2],px,py,hs,vs,de,tick);
     game core(pixel,reset,tick,{keyboard[9:6],(keyboard[5:0]|sync[5:0])},sync[7],
-        ax,bx,box_x,ay,by,box_y,door,state,seconds,selected,anim_frame,motion_a,motion_b,face_a,face_b);
+        ax,bx,box_x,ay,by,box_y,door,state,seconds,selected,anim_frame,motion_a,motion_b,face_a,face_b,
+        level_id,size_a,size_b,lift_y,lift_moving,lift_up);
     sevenseg timer(pixel,seconds,D0_AN,D0_SEG);
     wire [23:0] rgb;
     render scene(px,py,ax,bx,box_x,ay,by,box_y,door,state,seconds,sync[6],
-        selected,motion_a,motion_b,anim_frame,face_a,face_b,rgb);
+        selected,motion_a,motion_b,anim_frame,face_a,face_b,level_id,size_a,size_b,lift_y,rgb);
     reg [26:0] stream;
     always @(posedge pixel) stream <= {hs,vs,de,rgb};
     // IP uses rst | !pix_clk_locked. Use a single reset synchronizer output.

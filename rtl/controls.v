@@ -59,13 +59,16 @@ module key_map(input clk, reset, valid, error, input [7:0] code,
                 default: begin
                     released <= 0;
                     extended <= 0;
-                    if (!extended) case(code)
+                    if (extended) case(code)
+                        8'h6b: keys[3] <= !released; // Left arrow, E0 6B
+                        8'h74: keys[4] <= !released; // Right arrow, E0 74
+                        8'h75: keys[5] <= !released; // Up arrow, E0 75
+                        default: ;
+                    endcase
+                    else case(code)
                         8'h1c: keys[0] <= !released; // A
                         8'h23: keys[1] <= !released; // D
                         8'h1d: keys[2] <= !released; // W
-                        8'h3b: keys[3] <= !released; // J
-                        8'h4b: keys[4] <= !released; // L
-                        8'h43: keys[5] <= !released; // I
                         8'h16: keys[6] <= !released; // 1
                         8'h1e: keys[7] <= !released; // 2
                         8'h26: keys[8] <= !released; // 3

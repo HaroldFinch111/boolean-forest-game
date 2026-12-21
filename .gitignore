@@ -46,3 +46,9 @@ outputs/bitstream_fix/methodology.rpt
 outputs/bitstream_fix/timing.rpt
 outputs/game/last_result.json
 outputs/game/sim_1.*
+
+# Generated regression work and local snapshots
+/outputs/xsim_resize/
+/outputs/level1_rollback/
+/outputs/resize_update/
+/outputs/smooth_controls/

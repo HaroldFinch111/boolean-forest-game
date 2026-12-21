@@ -18,3 +18,5 @@ update_compile_order -fileset sim_1
 puts "top=[get_property TOP [get_filesets sim_1]]"
 close_project
 
+
+source [file join $root scripts register_simsets.tcl]

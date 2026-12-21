@@ -27,7 +27,7 @@ module static_level_top (
         .video_active(video_active), .frame_tick(frame_tick_unused)
     );
 
-    map_rom map_i (.tile_x(tile_x), .tile_y(tile_y), .tile(tile));
+    map_rom map_i (.level_id(2'd1), .tile_x(tile_x), .tile_y(tile_y), .tile(tile));
 
     render_static render_i (
         .pixel_x(pixel_x), .pixel_y(pixel_y), .video_active(video_active),

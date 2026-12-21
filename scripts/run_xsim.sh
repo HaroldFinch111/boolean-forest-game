@@ -51,3 +51,4 @@ PY
 fi
 
 bash "$root/scripts/run_resize_xsim.sh"
+bash "$root/scripts/run_level2_xsim.sh" "$@"

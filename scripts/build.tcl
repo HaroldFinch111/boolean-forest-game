@@ -1,7 +1,7 @@
 # Run with WSL Vivado 2025.2.1 from scripts/vivado.sh.
 set root [file normalize [file join [file dirname [info script]] ..]]
 # Detect edits during a build so the delivered bitstream matches the source.
-set checked_sources [concat [glob [file join $root rtl *.v]] \
+set checked_sources [concat [glob [file join $root rtl *.v]] [file join $root rtl level2_map.vh] \
     [glob [file join $root constraints *.xdc]] \
     [glob [file join $root ip hdmi_tx_1.0 hdl *.v]]]
 set initial_source_hashes [exec sha256sum {*}$checked_sources]

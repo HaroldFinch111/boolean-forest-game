@@ -1,0 +1,182 @@
+{
+  "generated": "2026-12-21T15:14:04.3052908+08:00",
+  "tool": "WSL Ubuntu Vivado 2025.2.1",
+  "part": "xc7s50csga324-1",
+  "top": "boolean_top",
+  "bitstream": {
+    "path": "outputs/level2/boolean_top.bit",
+    "bytes": 2192137,
+    "sha256": "88FCB16AE4C9765B468279970ADD8A3EF1E4AAC7FB04BF87A9CBF89AFC1827AF"
+  },
+  "timing": {
+    "wns_ns": 9.699,
+    "whs_ns": 0.117,
+    "tns_ns": 0.0,
+    "ths_ns": 0.0,
+    "wpws_ns": 3.0,
+    "external_outputs_without_delay": 13
+  },
+  "drc_violations": 0,
+  "methodology_violations": 0,
+  "utilization": {
+    "lut": 8683,
+    "registers": 880,
+    "bram": 0,
+    "dsp": 0,
+    "mmcm": 1
+  },
+  "xsim_rerun": true,
+  "xsim": {
+    "result": "TEST_PASS",
+    "route": "LEVEL1_ROUTE_PASS",
+    "keyboard_route": "LEVEL1_KEYBOARD_ROUTE_PASS",
+    "level3": "LEVEL3_ROUTE_PASS",
+    "level3_keyboard_route": "LEVEL3_KEYBOARD_ROUTE_PASS",
+    "finish": "3911120 ns",
+    "log": "outputs/game/sim_1.simulate.log",
+    "sha256": "FA873561DC4ECBFC492198D895266E591052A52228A80B1B3216A6B672D92029"
+  },
+  "level2": {
+    "result": "TEST_PASS",
+    "log": "outputs/game/level2.simulate.log",
+    "sha256": "6EE33AC0362800B9A36DA4B6876079102306495364E183E171B6148C4D4F4997",
+    "route_frames": 2691,
+    "remaining_seconds": 45,
+    "previews": {
+      "outputs/game/level2.png": "1517C51605B6730775F1C012FC0F689498DB2A86EF8BEDEC4B94377FBE50CC3A",
+      "outputs/game/level2_lift.png": "C153892FD2B1EC228BBE69CDA590950E87BFD29277BBF29DAC59B1B1E82035DD",
+      "outputs/game/level2_win.png": "119BCDFE20BB4276CD62CA17FE1F0109BE76FD19DCA6BAE590A1A9E1989AE4AC"
+    }
+  },
+  "resize_regression": {
+    "result": "RESIZE_REGRESSION_PASS",
+    "random_frames": 3000,
+    "seed": "31ac57e9",
+    "log": "outputs/game/resize.simulate.log",
+    "sha256": "C74A43CCA590CD9E20C1F0AA1012C6BF6F4690744CD28BF8022B2A480B258D93"
+  },
+  "visual_regression": {
+    "result": "VISUAL_REGRESSION_PASS",
+    "log": "outputs/game/visual.simulate.log",
+    "sha256": "802FF08AB0315F2FB800FADFD6B1DF6D29D8A6B642B22209FDC0654DDA927D68"
+  },
+  "controls_regression": {
+    "result": "CONTROLS_REGRESSION_PASS",
+    "log": "outputs/game/controls.simulate.log",
+    "sha256": "52A28E09E8D759878AFD2BDF284A826E8FA248F6C2BBE5029A8DD33DA58D3BEA"
+  },
+  "feel_regression": {
+    "result": "FEEL_REGRESSION_PASS",
+    "log": "outputs/game/feel.simulate.log",
+    "sha256": "DAB937DB37494057101FC5FB63DC2E8AAE931D34C8E04F166CDB19E86D76DCD5"
+  },
+  "gameplay": {
+    "resize_frames": 24,
+    "size_step_pixels": 2,
+    "size_step_interval_frames": 3,
+    "jump_buffer_frames": 6,
+    "coyote_frames": 4,
+    "blue_keys": "Left/Right/Up",
+    "level3_exit": "red and blue doors"
+  },
+  "board_programmed": false,
+  "sources": [
+    {
+      "path": "rtl/boolean_top.v",
+      "sha256": "0FC93DF2B6E05E00C80761184F4CD440F406448A37E427AB8CA5DBFAE2CC9FE2"
+    },
+    {
+      "path": "rtl/controls.v",
+      "sha256": "63CE504B367B9E57D4FF8A3CAE87A5F1DCABBF9C08061237662873570C4C2D35"
+    },
+    {
+      "path": "rtl/video_timing.v",
+      "sha256": "BAF444944361C040107F5F6476553CAAB13520EA95DE8F15DCFC21B0A2388EDF"
+    },
+    {
+      "path": "rtl/game.v",
+      "sha256": "3EF9FDB9CBD6E99AC05C2FB86BF8F946EF2435C72ADEAC4FE070AF463D746CEC"
+    },
+    {
+      "path": "rtl/player_phys.v",
+      "sha256": "88CA3E9A5F5C5D66BF86E94B96B06A25684BDFF446984640B91DD957E4B19DD8"
+    },
+    {
+      "path": "rtl/map_rom.v",
+      "sha256": "52F9D48502519C647E148D40FC63683329407DC1E7BED17F9471B72436EBCDF9"
+    },
+    {
+      "path": "rtl/render.v",
+      "sha256": "934B668E920DBBCF255E57C0AC0761B56F6AEDC4D6C5FB11D63A6C993E05C73B"
+    },
+    {
+      "path": "rtl/player_sprite.v",
+      "sha256": "F8BD6A8BEEC78598B5C32F72E6317F6E6BDC6121962CBA82A7CAE32BD6CC6A66"
+    },
+    {
+      "path": "rtl/static_level_top.v",
+      "sha256": "3362EB29ABEBE5440B28AC093FF70A68814ED9C928EE98F2A4A0169F7AFB0796"
+    },
+    {
+      "path": "rtl/render_static.v",
+      "sha256": "8CB6331630181FAE912C739E4A404877536905EF673BE99164AE9A6F2F8488A5"
+    },
+    {
+      "path": "rtl/level2.v",
+      "sha256": "73E46E3D4D332633DF2F6970AF05902DF55C12AF678B6A647D49EBBF89B39348"
+    },
+    {
+      "path": "rtl/level2_view.v",
+      "sha256": "BCAEED063C7CA3C2DD70FD3B2D3E636BE9AE5EF3EE5FE7A1BCB767CCCA2D461D"
+    },
+    {
+      "path": "rtl/level2_map.vh",
+      "sha256": "558731A44A1CBFF99792ED7EDF9032ECF6B09538BEE56817FBD3DEB8848C4D3A"
+    },
+    {
+      "path": "sim/tb_level2.sv",
+      "sha256": "3B8AEF8A84E48F3B476B981375D87762C45FE283389ABF5E9AD15B80EF7D8D39"
+    },
+    {
+      "path": "sim/tb_game.sv",
+      "sha256": "AA157818DF5E34C15367118952223528E0EE1F96AACF52667A307D9EA24A72F2"
+    },
+    {
+      "path": "sim/tb_resize.sv",
+      "sha256": "5EF645D5521DC5283CF734233C42160C3685C6465883E355B0428A4AB1D9480B"
+    },
+    {
+      "path": "sim/tb_visual.sv",
+      "sha256": "56F62B00149FBBBD60B56E30C1A36B208162F31D6E5633788EED1EE420C31503"
+    },
+    {
+      "path": "sim/tb_controls.sv",
+      "sha256": "D793EC654593A5ED76EC8A7BC4E8E7F68D9CFFB1537EF98C87553825D0A2C3D9"
+    },
+    {
+      "path": "sim/tb_feel.sv",
+      "sha256": "39D3C70B66FCEDE5ADB9FFE286B52FF765275E84A434DD395816FDFD510A104D"
+    },
+    {
+      "path": "constraints/boolean.xdc",
+      "sha256": "98E9482C705D1378055F5A6ABE9E05EA3A9C9C479BE0749F2EE869FC8B6E900E"
+    },
+    {
+      "path": "ip/hdmi_tx_1.0/hdl/encode.v",
+      "sha256": "652FBC55A8BB20C82B705C60F6E4E991BA150060EDBD076918121B2B1D2FE6C5"
+    },
+    {
+      "path": "ip/hdmi_tx_1.0/hdl/hdmi_tx_v1_0.v",
+      "sha256": "09A59DD810743FA062B1D627076C05F5E33B1F89449B15658D66081E9B0BE4A5"
+    },
+    {
+      "path": "ip/hdmi_tx_1.0/hdl/serdes_10_to_1.v",
+      "sha256": "13BBBE33A94BD1E8F350E9B0FEE8E515AD91FB78DB7982249E46C98820585BEE"
+    },
+    {
+      "path": "ip/hdmi_tx_1.0/hdl/srldelay.v",
+      "sha256": "13F673785E6CC288DBEA4BFC2EDF7F786235BA94E8105F1671E0447EDF9CC660"
+    }
+  ],
+  "baseline": "f514c8b"
+}

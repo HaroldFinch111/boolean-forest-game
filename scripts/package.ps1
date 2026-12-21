@@ -7,9 +7,9 @@ $manifest = Get-Content 'outputs/bitstream_fix/manifest.json' -Raw -Encoding UTF
 $temporaryPath = Join-Path (Get-Location) ("Boolean-Game." + [guid]::NewGuid() + ".zip")
 $archive = [System.IO.Compression.ZipFile]::Open($temporaryPath, 'Create')
 try {
-    $files = @('.gitattributes','.gitignore','README.md','DEVELOPMENT.md','LEVEL1_ROLLBACK.md','LEVEL3_RESIZE.md','项目开发日志.md','game/andigan.xpr','scripts/create.tcl','scripts/build.tcl',
+    $files = @('.gitattributes','.gitignore','README.md','DEVELOPMENT.md','LEVEL1_ROLLBACK.md','LEVEL2.md','LEVEL3_RESIZE.md','项目开发日志.md','game/andigan.xpr','scripts/create.tcl','scripts/build.tcl',
         'scripts/vivado.sh','scripts/run_xsim.sh','scripts/verify_bitstream.tcl','scripts/finalize_delivery.ps1',
-        'scripts/package.ps1','scripts/run_resize_xsim.sh','scripts/register_simsets.tcl','打开游戏工程.ps1','重新生成比特流.ps1','连接Boolean板卡.ps1',
+        'scripts/package.ps1','scripts/run_level2_xsim.sh','outputs/game/level2.png','outputs/game/level2_lift.png','outputs/game/level2_win.png','outputs/game/level2.simulate.log','scripts/run_resize_xsim.sh','scripts/register_simsets.tcl','打开游戏工程.ps1','重新生成比特流.ps1','连接Boolean板卡.ps1',
         'sources/Boolean.pdf','sources/Boolean.txt','ip/hdmi_tx_1.0/readme.md',
         'outputs/game/report.md','outputs/game/sim_1.simulate.log','outputs/game/sim_1.wdb',
         'outputs/game/menu.png','outputs/game/ready.png','outputs/game/level1.png',

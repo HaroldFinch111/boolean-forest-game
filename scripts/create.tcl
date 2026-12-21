@@ -1,8 +1,9 @@
 set root [file normalize [file join [file dirname [info script]] ..]]
 create_project andigan [file join $root game] -part xc7s50csga324-1
-foreach module {boolean_top controls video_timing game player_phys map_rom render player_sprite} {
+foreach module {boolean_top controls video_timing game player_phys map_rom render player_sprite level2 level2_view} {
     add_files [file join $root rtl $module.v]
 }
+add_files [file join $root rtl level2_map.vh]
 add_files [glob [file join $root ip hdmi_tx_1.0 hdl *.v]]
 add_files -fileset constrs_1 [file join $root constraints boolean.xdc]
 set_property top boolean_top [get_filesets sources_1]
